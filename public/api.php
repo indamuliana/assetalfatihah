@@ -793,6 +793,7 @@ if ($path === '/students/export-csv' && $method === 'GET') {
 
 if ($path === '/students/import-csv' && $method === 'POST') {
     require_role($authUser, ['admin']);
+    @set_time_limit(300);
     if (empty($_FILES['csv']) || (int) ($_FILES['csv']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
         json_err('File CSV wajib diunggah.', 422);
     }
@@ -881,11 +882,18 @@ if ($path === '/students/import-csv' && $method === 'POST') {
     $createdRombels = 0;
     $errors = [];
     $processed = 0;
+    $hashCache = [];
+    $hashPass = function (string $plain) use (&$hashCache): string {
+        if (!isset($hashCache[$plain])) {
+            $hashCache[$plain] = password_hash($plain, PASSWORD_BCRYPT, ['cost' => 10]);
+        }
+        return $hashCache[$plain];
+    };
     $now = now_str();
 
     // shortcut: single-request CSV import capped at 2000 rows; batch or queue if school exceeds that
     $db->transaction(function (Db $db) use (
-        $fp, $delim, $colIndex, $onDuplicate, $academicYear, $now,
+        $fp, $delim, $colIndex, $onDuplicate, $academicYear, $now, $hashPass,
         &$rowNum, &$rombelCache, &$imported, &$updated, &$skipped, &$createdRombels, &$errors, &$processed
     ): void {
         while (($cols = fgetcsv($fp, 0, $delim, '"', '')) !== false) {
@@ -976,7 +984,7 @@ if ($path === '/students/import-csv' && $method === 'POST') {
                 if ($password !== '') {
                     $db->execute(
                         'UPDATE users SET full_name = ?, gender = ?, kelas = ?, rombel_id = ?, program = ?, password_hash = ?, updated_at = ? WHERE id = ?',
-                        [$fullName, $gender, $rawKelas, $rombelId, $program, password_hash($password, PASSWORD_BCRYPT), $now, (int) $existing['id']]
+                        [$fullName, $gender, $rawKelas, $rombelId, $program, $hashPass($password), $now, (int) $existing['id']]
                     );
                 } else {
                     $db->execute(
@@ -990,7 +998,7 @@ if ($path === '/students/import-csv' && $method === 'POST') {
                 $db->insert(
                     'INSERT INTO users (username, password_hash, full_name, role, gender, kelas, rombel_id, program, jabatan, assessor_scope, is_active, created_at, updated_at)
                      VALUES (?, ?, ?, \'santri\', ?, ?, ?, ?, NULL, \'assigned\', 1, ?, ?)',
-                    [$nis, password_hash($finalPass, PASSWORD_BCRYPT), $fullName, $gender, $rawKelas, $rombelId, $program, $now, $now]
+                    [$nis, $hashPass($finalPass), $fullName, $gender, $rawKelas, $rombelId, $program, $now, $now]
                 );
                 $imported++;
             }
