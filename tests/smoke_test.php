@@ -370,16 +370,18 @@ $jarCsvStudent = $tmpDir . '/c_csv_st.txt';
 $rCsvLogin = login_as($base, $jarCsvStudent, '2026901', 'pass901');
 check('Imported student can log in with CSV password', $rCsvLogin['status'] === 200);
 
-// Re-import with update mode for existing student 2026001 -> Kelas C Reguler
+// Re-import with update mode for existing student 2026001 -> Kelas C Reguler + Halaqoh "Al Qur'an B"
 $csvUpd = $tmpDir . '/import_upd.csv';
-file_put_contents($csvUpd, "nis,nama_lengkap,gender,kelas,program,rombel,password\n2026001,Ahmad Fulan,Putra,C,Reguler,,\nadmin,Hack Admin,L,A,Unggulan,,\n");
+file_put_contents($csvUpd, "nis,nama_lengkap,gender,halaqoh,program,rombel,password\n2026001,Ahmad Fulan,Putra,\"Al Qur'an B\",Reguler,,\nadmin,Hack Admin,L,A,Unggulan,,\n");
 $rImpUpd = http_call("{$base}/api/students/import-csv", 'POST', [
     'csv' => new CURLFile($csvUpd, 'text/csv', 'import_upd.csv'),
     'on_duplicate' => 'update',
 ], ["X-CSRF-Token: {$csrfAdmin}"], $jarAdmin);
 $updData = $rImpUpd['json']['data'] ?? [];
-check('CSV re-import update mode updates student & blocks admin overwrite',
+check('CSV re-import update mode (Halaqoh Al Qur\'an B) updates student & blocks admin overwrite',
     $rImpUpd['status'] === 200 && ($updData['updated'] ?? -1) === 1 && ($updData['error_count'] ?? -1) === 1);
+$rAhmadCheck = http_call("{$base}/api/users?role=santri&q=2026001", 'GET', null, [], $jarAdmin);
+check('Halaqoh "Al Qur\'an B" normalized to B', ($rAhmadCheck['json']['data'][0]['kelas'] ?? '') === 'B');
 
 $rExp = http_call("{$base}/api/students/export-csv", 'GET', null, [], $jarAdmin);
 check('CSV export returns 200 with BOM, data, no password hash & formula neutralized',

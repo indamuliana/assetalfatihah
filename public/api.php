@@ -848,7 +848,7 @@ if ($path === '/students/import-csv' && $method === 'POST') {
         'nis' => 'nis', 'username' => 'nis', 'nisn' => 'nis',
         'nama_lengkap' => 'nama_lengkap', 'nama' => 'nama_lengkap', 'full_name' => 'nama_lengkap',
         'gender' => 'gender', 'jenis_kelamin' => 'gender', 'jk' => 'gender',
-        'kholaqoh' => 'kelas', 'kelas' => 'kelas',
+        'kholaqoh' => 'kelas', 'halaqoh' => 'kelas', 'kelas' => 'kelas',
         'program' => 'program',
         'rombel' => 'rombel', 'nama_rombel' => 'rombel',
         'password' => 'password', 'kata_sandi' => 'password',
@@ -904,7 +904,7 @@ if ($path === '/students/import-csv' && $method === 'POST') {
             $nis = $get('nis');
             $fullName = $get('nama_lengkap');
             $rawGender = strtolower($get('gender'));
-            $rawKelas = strtoupper(trim((string) preg_replace('/^(kelas|kholaqoh)\s+/i', '', $get('kelas'))));
+            $rawKelas = strtoupper(trim((string) preg_replace('/^(kelas|kholaqoh|halaqoh|al[\s-]*qur[\'’]?an)\s+/i', '', $get('kelas'))));
             $rawProgram = strtolower($get('program'));
             $rombelName = $get('rombel');
             $password = $get('password');
