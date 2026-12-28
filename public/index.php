@@ -69,9 +69,10 @@ $instName = htmlspecialchars((string) $pub['institution_name'], ENT_QUOTES, 'UTF
                     <p class="text-xs font-semibold uppercase tracking-wider text-amber-200/90 mb-4">Asesmen dan Sertifikasi Tahsin Surat Al Fatihah</p>
                     <p class="text-emerald-100 text-sm leading-relaxed">Sistem asesmen, evaluasi, dan sertifikasi bacaan Al-Qur'an Surat Al-Fatihah berbasis rekaman video untuk santri, murid, ustadz/ustadzah, dan pimpinan.</p>
                 </div>
-                <div class="relative z-10 mt-8 pt-6 border-t border-emerald-700/60">
-                    <p class="arabic-text text-xl text-amber-300 text-right mb-1" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-                    <p class="text-xs text-emerald-200/80">ASSET AL FATIHAH &bull; Khairukum man ta'allamal Qur'ana wa 'allamah.</p>
+                <div class="relative z-10 mt-8 pt-6 border-t border-emerald-700/60 space-y-2">
+                    <p class="arabic-text text-xl text-amber-300 text-right" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+                    <p class="arabic-text text-lg text-emerald-100 text-right" lang="ar" dir="rtl">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</p>
+                    <p class="text-xs text-emerald-200/90 leading-relaxed">Artinya: &ldquo;Sebaik-baik orang di antara kalian adalah yang mempelajari Al-Qur'an dan mengajarkannya.&rdquo;</p>
                 </div>
             </div>
 
