@@ -929,7 +929,7 @@ function renderFilterToolbar() {
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100">
                 <select onchange="app.filters.kelas=this.value; refreshCurrentView()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-700">
                     <option value="">Semua Kholaqoh</option>
-                    ${['A', 'B', 'C'].map((k) => `<option value="${k}" ${app.filters.kelas === k ? 'selected' : ''}>Kholaqoh ${k}</option>`).join('')}
+                    ${['A', 'B', 'C', 'Umum'].map((k) => `<option value="${k}" ${app.filters.kelas === k ? 'selected' : ''}>Kholaqoh ${k}</option>`).join('')}
                 </select>
                 <select onchange="app.filters.program=this.value; refreshCurrentView()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-700">
                     <option value="">Semua Program</option>
@@ -1578,7 +1578,7 @@ function renderUsersTab() {
                     </select>
                     <select onchange="app.userFilters.kelas=this.value; refreshCurrentView()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
                         <option value="">Semua Kholaqoh</option>
-                        ${['A', 'B', 'C'].map((k) => `<option value="${k}" ${app.userFilters.kelas === k ? 'selected' : ''}>Kholaqoh ${k}</option>`).join('')}
+                        ${['A', 'B', 'C', 'Umum'].map((k) => `<option value="${k}" ${app.userFilters.kelas === k ? 'selected' : ''}>Kholaqoh ${k}</option>`).join('')}
                     </select>
                     <select onchange="app.userFilters.program=this.value; refreshCurrentView()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
                         <option value="">Semua Program</option>
@@ -1723,7 +1723,7 @@ function openRombelModal(id) {
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Kholaqoh</label>
                     <select id="rmKelas" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-                        ${['A', 'B', 'C'].map((k) => `<option value="${k}" ${(rm?.kelas || 'A') === k ? 'selected' : ''}>Kholaqoh ${k}</option>`).join('')}
+                        ${['A', 'B', 'C', 'Umum'].map((k) => `<option value="${k}" ${(rm?.kelas || 'A') === k ? 'selected' : ''}>Kholaqoh ${k}</option>`).join('')}
                     </select>
                 </div>
                 <div>
@@ -1837,7 +1837,7 @@ function openUserModal(id) {
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Kholaqoh</label>
                         <select id="ufKelas" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
-                            ${['A', 'B', 'C'].map((k) => `<option value="${k}" ${(u?.kelas || 'A') === k ? 'selected' : ''}>Kholaqoh ${k}</option>`).join('')}
+                            ${['A', 'B', 'C', 'Umum'].map((k) => `<option value="${k}" ${(u?.kelas || 'A') === k ? 'selected' : ''}>Kholaqoh ${k}</option>`).join('')}
                         </select>
                     </div>
                     <div>
@@ -1876,7 +1876,7 @@ function openUserModal(id) {
                     <div id="ufAssignWrap" class="${u?.assessor_scope === 'assigned' ? '' : 'hidden'} grid grid-cols-2 gap-2">
                         <select id="ufAssKelas" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs">
                             <option value="">Semua Kholaqoh</option>
-                            ${['A', 'B', 'C'].map((k) => `<option value="${k}" ${firstAssign.kelas === k ? 'selected' : ''}>Kholaqoh ${k}</option>`).join('')}
+                            ${['A', 'B', 'C', 'Umum'].map((k) => `<option value="${k}" ${firstAssign.kelas === k ? 'selected' : ''}>Kholaqoh ${k}</option>`).join('')}
                         </select>
                         <select id="ufAssProgram" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs">
                             <option value="">Semua Program</option>
@@ -2019,7 +2019,7 @@ function openImportCsvModal() {
         <form onsubmit="submitImportCsv(event)" class="space-y-4">
             <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-3.5 text-xs text-emerald-900 space-y-1.5">
                 <div class="font-bold">Format Kolom CSV (mendukung pemisah koma <code>,</code> maupun titik koma <code>;</code> Excel Indonesia)</div>
-                <p>Wajib: <code class="font-mono bg-white px-1 rounded">nis</code>, <code class="font-mono bg-white px-1 rounded">nama_lengkap</code>, <code class="font-mono bg-white px-1 rounded">gender</code> (Putra/Putri atau L/P), <code class="font-mono bg-white px-1 rounded">kholaqoh</code> (A/B/C)</p>
+                <p>Wajib: <code class="font-mono bg-white px-1 rounded">nis</code>, <code class="font-mono bg-white px-1 rounded">nama_lengkap</code>, <code class="font-mono bg-white px-1 rounded">gender</code> (Putra/Putri atau L/P), <code class="font-mono bg-white px-1 rounded">kholaqoh</code> (A/B/C/Umum)</p>
                 <p>Opsional: <code class="font-mono bg-white px-1 rounded">program</code> (Unggulan/Reguler, default Reguler), <code class="font-mono bg-white px-1 rounded">rombel</code> (otomatis dibuat jika belum ada), <code class="font-mono bg-white px-1 rounded">password</code> (otomatis = NIS jika &ge; 6 karakter, atau <code class="font-mono bg-white px-1 rounded">santri123</code>)</p>
                 <a href="/api/students/template-csv" class="inline-flex items-center gap-1.5 mt-1 font-semibold text-emerald-700 hover:underline">
                     <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Download Template CSV

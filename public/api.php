@@ -326,6 +326,18 @@ if ($path === '/dashboard' && $method === 'GET') {
     ]);
 }
 
+function normalize_kholaqoh(string $val): string
+{
+    $clean = strtolower(trim((string) preg_replace('/^(kelas|kholaqoh|halaqoh|al[\s-]*qur[\'’]?an)\s+/i', '', trim($val))));
+    return match ($clean) {
+        'a' => 'A',
+        'b' => 'B',
+        'c' => 'C',
+        'umum' => 'Umum',
+        default => '',
+    };
+}
+
 // ============================================================
 // MASTER ROMBEL
 // ============================================================
@@ -347,7 +359,7 @@ if ($path === '/rombels' && $method === 'POST') {
     require_role($authUser, ['admin']);
     $b = read_json_body();
     $name = trim((string) ($b['name'] ?? ''));
-    $kelas = strtoupper(trim((string) ($b['kelas'] ?? 'A')));
+    $kelas = normalize_kholaqoh((string) ($b['kelas'] ?? 'A'));
     $program = trim((string) ($b['program'] ?? 'Reguler'));
     $gender = strtolower(trim((string) ($b['gender'] ?? 'campuran')));
     $settings = get_settings($db);
@@ -356,8 +368,8 @@ if ($path === '/rombels' && $method === 'POST') {
     if ($name === '') {
         json_err('Nama rombel wajib diisi.', 422);
     }
-    if (!in_array($kelas, ['A', 'B', 'C'], true)) {
-        json_err('Kholaqoh harus A, B, atau C.', 422);
+    if ($kelas === '') {
+        json_err('Kholaqoh harus A, B, C, atau Umum.', 422);
     }
     if (!in_array($program, ['Unggulan', 'Reguler'], true)) {
         json_err('Program harus Unggulan atau Reguler.', 422);
@@ -384,11 +396,11 @@ if (preg_match('#^/rombels/(\d+)$#', $path, $m) && $method === 'PUT') {
     }
     $b = read_json_body();
     $name = trim((string) ($b['name'] ?? $existing['name']));
-    $kelas = strtoupper(trim((string) ($b['kelas'] ?? $existing['kelas'])));
+    $kelas = normalize_kholaqoh((string) ($b['kelas'] ?? $existing['kelas']));
     $program = trim((string) ($b['program'] ?? $existing['program']));
     $gender = strtolower(trim((string) ($b['gender'] ?? $existing['gender'])));
     $year = trim((string) ($b['academic_year'] ?? $existing['academic_year']));
-    if ($name === '' || !in_array($kelas, ['A', 'B', 'C'], true) || !in_array($program, ['Unggulan', 'Reguler'], true) || !in_array($gender, ['putra', 'putri', 'campuran'], true)) {
+    if ($name === '' || $kelas === '' || !in_array($program, ['Unggulan', 'Reguler'], true) || !in_array($gender, ['putra', 'putri', 'campuran'], true)) {
         json_err('Data rombel tidak valid.', 422);
     }
     $db->execute(
@@ -485,7 +497,8 @@ function save_assessor_assignments(Db $db, int $userId, array $assignments): voi
         if (!is_array($a)) {
             continue;
         }
-        $kelas = isset($a['kelas']) && in_array($a['kelas'], ['A', 'B', 'C'], true) ? (string) $a['kelas'] : null;
+        $kelasRaw = isset($a['kelas']) ? normalize_kholaqoh((string) $a['kelas']) : '';
+        $kelas = $kelasRaw !== '' ? $kelasRaw : null;
         $rombelId = isset($a['rombel_id']) && $a['rombel_id'] !== '' && $a['rombel_id'] !== null ? (int) $a['rombel_id'] : null;
         $program = isset($a['program']) && in_array($a['program'], ['Unggulan', 'Reguler'], true) ? (string) $a['program'] : null;
         $gender = isset($a['gender']) && in_array($a['gender'], ['putra', 'putri'], true) ? (string) $a['gender'] : null;
@@ -533,9 +546,9 @@ if ($path === '/users' && $method === 'POST') {
     $scope = 'all';
 
     if ($role === 'santri') {
-        $kelas = strtoupper(trim((string) ($b['kelas'] ?? 'A')));
-        if (!in_array($kelas, ['A', 'B', 'C'], true)) {
-            json_err('Kholaqoh siswa harus A, B, atau C.', 422);
+        $kelas = normalize_kholaqoh((string) ($b['kelas'] ?? 'A'));
+        if ($kelas === '') {
+            json_err('Kholaqoh siswa harus A, B, C, atau Umum.', 422);
         }
         $program = trim((string) ($b['program'] ?? 'Reguler'));
         if (!in_array($program, ['Unggulan', 'Reguler'], true)) {
@@ -611,9 +624,9 @@ if (preg_match('#^/users/(\d+)$#', $path, $m) && $method === 'PUT') {
     $scope = 'all';
 
     if ($role === 'santri') {
-        $kelas = strtoupper(trim((string) ($b['kelas'] ?? ($existing['kelas'] ?? 'A'))));
-        if (!in_array($kelas, ['A', 'B', 'C'], true)) {
-            json_err('Kholaqoh siswa harus A, B, atau C.', 422);
+        $kelas = normalize_kholaqoh((string) ($b['kelas'] ?? ($existing['kelas'] ?? 'A')));
+        if ($kelas === '') {
+            json_err('Kholaqoh siswa harus A, B, C, atau Umum.', 422);
         }
         $program = trim((string) ($b['program'] ?? ($existing['program'] ?? 'Reguler')));
         if (!in_array($program, ['Unggulan', 'Reguler'], true)) {
@@ -731,9 +744,12 @@ if ($path === '/students/export-csv' && $method === 'GET') {
     require_role($authUser, ['admin']);
     $where = ["u.role = 'santri'"];
     $params = [];
-    if (!empty($_GET['kelas']) && in_array($_GET['kelas'], ['A', 'B', 'C'], true)) {
-        $where[] = 'u.kelas = ?';
-        $params[] = (string) $_GET['kelas'];
+    if (!empty($_GET['kelas'])) {
+        $kNorm = normalize_kholaqoh((string) $_GET['kelas']);
+        if ($kNorm !== '') {
+            $where[] = 'u.kelas = ?';
+            $params[] = $kNorm;
+        }
     }
     if (!empty($_GET['program']) && in_array($_GET['program'], ['Unggulan', 'Reguler'], true)) {
         $where[] = 'u.program = ?';
@@ -847,11 +863,14 @@ if ($path === '/students/import-csv' && $method === 'POST') {
 
     $aliasMap = [
         'nis' => 'nis', 'username' => 'nis', 'nisn' => 'nis',
+        'nis_/_nipd' => 'nis', 'nis_nipd' => 'nis',
         'nama_lengkap' => 'nama_lengkap', 'nama' => 'nama_lengkap', 'full_name' => 'nama_lengkap',
         'gender' => 'gender', 'jenis_kelamin' => 'gender', 'jk' => 'gender',
+        'jenis_kelamin_(l/p)' => 'gender',
         'kholaqoh' => 'kelas', 'halaqoh' => 'kelas', 'kelas' => 'kelas',
         'program' => 'program',
         'rombel' => 'rombel', 'nama_rombel' => 'rombel',
+        'kelas_/_rombel' => 'rombel', 'kelas_rombel' => 'rombel',
         'password' => 'password', 'kata_sandi' => 'password',
     ];
     $colIndex = [];
@@ -912,7 +931,7 @@ if ($path === '/students/import-csv' && $method === 'POST') {
             $nis = $get('nis');
             $fullName = $get('nama_lengkap');
             $rawGender = strtolower($get('gender'));
-            $rawKelas = strtoupper(trim((string) preg_replace('/^(kelas|kholaqoh|halaqoh|al[\s-]*qur[\'’]?an)\s+/i', '', $get('kelas'))));
+            $rawKelas = normalize_kholaqoh($get('kelas'));
             $rawProgram = strtolower($get('program'));
             $rombelName = $get('rombel');
             $password = $get('password');
@@ -932,8 +951,8 @@ if ($path === '/students/import-csv' && $method === 'POST') {
                 continue;
             }
 
-            if (!in_array($rawKelas, ['A', 'B', 'C'], true)) {
-                $errors[] = "Baris {$rowNum} ({$nis}): Kholaqoh tidak valid (gunakan A, B, atau C).";
+            if ($rawKelas === '') {
+                $errors[] = "Baris {$rowNum} ({$nis}): Kholaqoh tidak valid (gunakan A, B, C, atau Umum).";
                 continue;
             }
 
@@ -1027,9 +1046,12 @@ if ($path === '/recordings' && $method === 'GET') {
         $where[] = 'rec.status = ?';
         $params[] = (string) $_GET['status'];
     }
-    if (!empty($_GET['kelas']) && in_array($_GET['kelas'], ['A', 'B', 'C'], true)) {
-        $where[] = 'rec.kelas_snapshot = ?';
-        $params[] = (string) $_GET['kelas'];
+    if (!empty($_GET['kelas'])) {
+        $kNorm = normalize_kholaqoh((string) $_GET['kelas']);
+        if ($kNorm !== '') {
+            $where[] = 'rec.kelas_snapshot = ?';
+            $params[] = $kNorm;
+        }
     }
     if (!empty($_GET['program']) && in_array($_GET['program'], ['Unggulan', 'Reguler'], true)) {
         $where[] = 'rec.program_snapshot = ?';

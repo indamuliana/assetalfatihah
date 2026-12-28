@@ -383,6 +383,18 @@ check('CSV re-import update mode (Halaqoh Al Qur\'an B) updates student & blocks
 $rAhmadCheck = http_call("{$base}/api/users?role=santri&q=2026001", 'GET', null, [], $jarAdmin);
 check('Halaqoh "Al Qur\'an B" normalized to B', ($rAhmadCheck['json']['data'][0]['kelas'] ?? '') === 'B');
 
+$csvUmum = $tmpDir . '/import_umum.csv';
+file_put_contents($csvUmum, "No,NIS / NIPD,Nama Lengkap,Jenis Kelamin (L/P),Kelas / Rombel,Program,Rayon,Kholaqoh \n1,12609999,Santri Umum,L,X TJKT 1,Reguler,Grtg 1,Umum\n");
+$rImpUmum = http_call("{$base}/api/students/import-csv", 'POST', [
+    'csv' => new CURLFile($csvUmum, 'text/csv', 'import_umum.csv'),
+    'on_duplicate' => 'update',
+], ["X-CSRF-Token: {$csrfAdmin}"], $jarAdmin);
+check('CSV import supports NIS / NIPD, Kelas / Rombel & Kholaqoh Umum',
+    $rImpUmum['status'] === 200 && ($rImpUmum['json']['data']['imported'] ?? 0) === 1 && ($rImpUmum['json']['data']['error_count'] ?? 1) === 0);
+$rUmumCheck = http_call("{$base}/api/users?role=santri&q=12609999", 'GET', null, [], $jarAdmin);
+check('Imported Umum student stores rombel & Kholaqoh Umum',
+    ($rUmumCheck['json']['data'][0]['kelas'] ?? '') === 'Umum' && ($rUmumCheck['json']['data'][0]['rombel_name'] ?? '') === 'X TJKT 1');
+
 $rExp = http_call("{$base}/api/students/export-csv", 'GET', null, [], $jarAdmin);
 check('CSV export returns 200 with BOM, data, no password hash & formula neutralized',
     $rExp['status'] === 200
