@@ -297,10 +297,70 @@ class GoogleDriveClient
         }
     }
 
-    public function ensureFolderPath(string $sharedDriveId, array $segments): string
+    public static function extractId(string $input): string
     {
+        $raw = trim($input);
+        if ($raw === '') {
+            return '';
+        }
+        if (preg_match('#/folders/([A-Za-z0-9_-]+)#', $raw, $m)) {
+            return $m[1];
+        }
+        $clean = (string) preg_replace('/[?#].*$/', '', $raw);
+        return trim($clean, "/ \t\n\r\0\x0B");
+    }
+
+    private function resolveSharedDriveTarget(string $rawInput): array
+    {
+        $id = self::extractId($rawInput);
+        if ($id === '') {
+            throw new \RuntimeException('Shared Drive ID belum diisi.');
+        }
+
         $token = $this->getAccessToken();
-        $parentId = $sharedDriveId;
+        $url = self::API_BASE . '/files/' . rawurlencode($id) . '?' . http_build_query([
+            'supportsAllDrives' => 'true',
+            'fields' => 'id,name,mimeType,driveId',
+        ]);
+        $resp = $this->httpJson('GET', $url, ["Authorization: Bearer {$token}"]);
+        if ($resp['status'] === 404 || $resp['status'] === 403) {
+            throw new \RuntimeException(
+                "Folder / Shared Drive tidak ditemukan atau tidak bisa diakses (HTTP {$resp['status']}, ID: {$id}). "
+                . "Pastikan ID benar dan email Service Account sudah ditambahkan sebagai Content manager di Shared Drive."
+            );
+        }
+        if ($resp['status'] < 200 || $resp['status'] >= 300) {
+            $err = $resp['json']['error']['message'] ?? $resp['body'];
+            throw new \RuntimeException("Akses Google Drive gagal (HTTP {$resp['status']}): " . substr((string) $err, 0, 200));
+        }
+
+        $mime = (string) ($resp['json']['mimeType'] ?? '');
+        if ($mime !== 'application/vnd.google-apps.folder') {
+            throw new \RuntimeException('ID yang dimasukkan bukan folder atau Shared Drive Google Drive.');
+        }
+
+        $name = (string) ($resp['json']['name'] ?? $id);
+        $driveId = (string) ($resp['json']['driveId'] ?? '');
+        if ($driveId === '' && !str_starts_with($id, '0A')) {
+            throw new \RuntimeException(
+                "Folder \"{$name}\" berada di My Drive biasa (bukan Shared Drive / Drive bersama). "
+                . "Service Account tidak memiliki kuota penyimpanan di My Drive. Buat folder di menu Shared drives (Drive bersama), "
+                . "tambahkan email Service Account sebagai Content manager, lalu masukkan ID Shared Drive atau folder di dalamnya."
+            );
+        }
+        if ($driveId === '') {
+            $driveId = $id;
+        }
+
+        return ['folder_id' => $id, 'drive_id' => $driveId, 'name' => $name];
+    }
+
+    public function ensureFolderPath(string $rawTargetId, array $segments, ?array $resolved = null): string
+    {
+        $target = $resolved ?? $this->resolveSharedDriveTarget($rawTargetId);
+        $token = $this->getAccessToken();
+        $parentId = $target['folder_id'];
+        $driveId = $target['drive_id'];
 
         foreach ($segments as $rawName) {
             $name = trim((string) $rawName);
@@ -315,7 +375,7 @@ class GoogleDriveClient
                 'supportsAllDrives' => 'true',
                 'includeItemsFromAllDrives' => 'true',
                 'corpora' => 'drive',
-                'driveId' => $sharedDriveId,
+                'driveId' => $driveId,
                 'pageSize' => 1,
             ]);
             $res = $this->httpJson('GET', $url, ["Authorization: Bearer {$token}"]);
@@ -507,34 +567,30 @@ class GoogleDriveClient
         $sa = $this->loadServiceAccount();
         $steps[] = ['name' => 'Service Account JSON', 'ok' => true, 'detail' => $sa['client_email']];
 
-        $token = $this->getAccessToken();
+        $this->getAccessToken();
         $steps[] = ['name' => 'OAuth2 Token (JWT RS256)', 'ok' => true, 'detail' => 'Token akses berhasil diperoleh'];
 
-        if (trim($sharedDriveId) === '') {
-            throw new \RuntimeException('Shared Drive ID belum diisi.');
-        }
-
-        $driveResp = $this->httpJson('GET', self::API_BASE . '/drives/' . rawurlencode(trim($sharedDriveId)), [
-            "Authorization: Bearer {$token}",
-        ]);
-        if ($driveResp['status'] < 200 || $driveResp['status'] >= 300) {
-            $err = $driveResp['json']['error']['message'] ?? $driveResp['body'];
-            throw new \RuntimeException("Akses Shared Drive gagal (HTTP {$driveResp['status']}): " . substr((string) $err, 0, 200));
-        }
-        $driveName = (string) ($driveResp['json']['name'] ?? $sharedDriveId);
-        $steps[] = ['name' => 'Akses Baca Shared Drive', 'ok' => true, 'detail' => $driveName];
+        $target = $this->resolveSharedDriveTarget($sharedDriveId);
+        $driveName = $target['name'];
+        $steps[] = ['name' => 'Akses Baca Shared Drive', 'ok' => true, 'detail' => "{$driveName} (ID: {$target['folder_id']})"];
 
         $tmp = tempnam(sys_get_temp_dir(), 'af_gd_');
         file_put_contents($tmp, 'ASSET-AF-OK!');
         try {
-            $created = $this->resumableUpload(trim($sharedDriveId), ['ASSET_AlFatihah_Test'], 'uji_koneksi_' . time() . '.txt', $tmp, 'text/plain');
+            $created = $this->resumableUpload($target['folder_id'], ['ASSET_AlFatihah_Test'], 'uji_koneksi_' . time() . '.txt', $tmp, 'text/plain');
             $this->deleteFile($created['id']);
             $steps[] = ['name' => 'Izin Tulis & Hapus', 'ok' => true, 'detail' => 'File uji berhasil dibuat dan dihapus'];
         } finally {
             @unlink($tmp);
         }
 
-        return ['ok' => true, 'drive_name' => $driveName, 'client_email' => $sa['client_email'], 'steps' => $steps];
+        return [
+            'ok' => true,
+            'drive_name' => $driveName,
+            'resolved_id' => $target['folder_id'],
+            'client_email' => $sa['client_email'],
+            'steps' => $steps,
+        ];
     }
 
     private function httpJson(string $method, string $url, array $headers = [], ?string $body = null): array

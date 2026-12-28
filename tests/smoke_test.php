@@ -64,6 +64,9 @@ check('JWT claims match Drive v3 scope & aud', $claims['iss'] === $fakeSa['clien
     && $claims['exp'] === 1700003600);
 $sigOk = openssl_verify($parts[0] . '.' . $parts[1], (string) $b64dec($parts[2]), $pubKey, OPENSSL_ALGO_SHA256);
 check('JWT RS256 signature valid via openssl_verify', $sigOk === 1);
+check('GoogleDrive extractId strips ?usp=sharing', GoogleDriveClient::extractId('1t0LzS_UkJl2SO6NsP2wak4lkryF4VdQe?usp=sharing') === '1t0LzS_UkJl2SO6NsP2wak4lkryF4VdQe');
+check('GoogleDrive extractId parses full Drive URL', GoogleDriveClient::extractId('https://drive.google.com/drive/folders/0APabc123XYZ?usp=sharing') === '0APabc123XYZ');
+check('GoogleDrive extractId preserves clean ID', GoogleDriveClient::extractId('0APabc123XYZ') === '0APabc123XYZ');
 
 echo "\n=== 2. Integration Tests: HTTP Server, Auth, RBAC, Upload, Range, Per-Ayah Assess, Cert ===\n";
 

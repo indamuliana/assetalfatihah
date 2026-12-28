@@ -1431,7 +1431,11 @@ if ($path === '/settings' && $method === 'POST') {
     ];
     foreach ($textFields as $tf) {
         if (array_key_exists($tf, $b)) {
-            set_setting($db, $tf, mb_substr(trim((string) $b[$tf]), 0, 200));
+            $val = trim((string) $b[$tf]);
+            if ($tf === 'gdrive_shared_drive_id') {
+                $val = GoogleDriveClient::extractId($val);
+            }
+            set_setting($db, $tf, mb_substr($val, 0, 200));
         }
     }
 
