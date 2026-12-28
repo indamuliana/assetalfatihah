@@ -341,15 +341,15 @@ echo "\n=== 3. Student CSV Template / Import / Export Tests ===\n";
 $rTpl = http_call("{$base}/api/students/template-csv", 'GET', null, [], $jarAdmin);
 check('CSV template returns 200 with UTF-8 BOM & headers', $rTpl['status'] === 200
     && str_starts_with($rTpl['body'], "\xEF\xBB\xBF")
-    && str_contains($rTpl['body'], 'nis,nama_lengkap,gender,kelas,program,rombel,password'));
+    && str_contains($rTpl['body'], 'nis,nama_lengkap,gender,kholaqoh,program,rombel,password'));
 
 $csvPath = $tmpDir . '/import_id.csv';
 $csvContent = "\xEF\xBB\xBF"
-    . "nis;nama_lengkap;gender;kelas;program;rombel;password\n"
+    . "nis;nama_lengkap;gender;kholaqoh;program;rombel;password\n"
     . "2026901;Bilal Ahmad;Putra;A;Unggulan;Rombel CSV-1;pass901\n"
     . "2026902;=cmd|calc;Putri;C;Reguler;;\n"
     . "2026001;Ahmad Duplikat;Putra;A;Unggulan;;\n"
-    . "2026903;Salah Kelas;Putra;Z;Reguler;;\n"
+    . "2026903;Salah Kholaqoh;Putra;Z;Reguler;;\n"
     . "admin;Coba Timpa Admin;L;A;Unggulan;;\n";
 file_put_contents($csvPath, $csvContent);
 

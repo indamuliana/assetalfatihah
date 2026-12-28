@@ -3,7 +3,7 @@
 ## 1. Kenapa Cara Ini Legal & Aman?
 - Aplikasi memakai **Google Drive API v3 resmi** dengan **Shared Drive (Drive Bersama)** + **Service Account** milik institusi Anda.
 - File video rekaman santri disimpan **100% privat** (tidak pernah disetel *"Anyone with the link"*) di dalam *pooled storage* Google Workspace for Education milik sekolah/pondok.
-- Video diputar melalui **proxy streaming terautentikasi** (`/api/recordings/{id}/stream`) yang memeriksa hak akses (Santri pemilik, Ustadz/Ustadzah sesuai gender/kelas binaan, atau Admin).
+- Video diputar melalui **proxy streaming terautentikasi** (`/api/recordings/{id}/stream`) yang memeriksa hak akses (Santri pemilik, Ustadz/Ustadzah sesuai gender/kholaqoh binaan, atau Admin).
 - Penggunaan ini bersifat arsip pendidikan internal (penonton per file hanya 1–3 orang), bukan layanan CDN atau distribusi video massal publik.
 
 ---
@@ -44,7 +44,7 @@ Struktur folder yang otomatis dibuat saat santri mengirim rekaman:
 <Shared Drive>/
 └── ASSET_AlFatihah/
     └── 2026/2027/
-        └── Kelas A - Unggulan/
+        └── Kholaqoh A - Unggulan/
             └── Tanpa-Rombel/ (atau nama Rombel)
                 └── 2026001_Ahmad_Fulan_P1_20261228-110000.webm
 ```
@@ -66,10 +66,10 @@ Buka `http://127.0.0.1:8080`.
 | Admin / Pimpinan | `admin` | `admin123` | Ustadz Kunedi |
 | Penilai Putra | `G-01` | `guru123` | Ustadz Ikhsan Al Hafidz (Putra) |
 | Penilai Putri | `G-02` | `guru123` | Ustadzah Maskanah (Putri) |
-| Santri | `2026001` | `santri123` | Ahmad Fulan (Kelas A · Unggulan · Putra) |
-| Santri | `2026002` | `santri123` | Siti Fulanah (Kelas A · Unggulan · Putri) |
-| Santri | `2025014` | `santri123` | Muhammad Ridho (Kelas B · Reguler · Putra) |
-| Santri | `2025019` | `santri123` | Fatimah Az-Zahra (Kelas B · Reguler · Putri) |
+| Santri | `2026001` | `santri123` | Ahmad Fulan (Kholaqoh A · Unggulan · Putra) |
+| Santri | `2026002` | `santri123` | Siti Fulanah (Kholaqoh A · Unggulan · Putri) |
+| Santri | `2025014` | `santri123` | Muhammad Ridho (Kholaqoh B · Reguler · Putra) |
+| Santri | `2025019` | `santri123` | Fatimah Az-Zahra (Kholaqoh B · Reguler · Putri) |
 
 ### Deploy ke cPanel / VPS (MySQL)
 1. Salin seluruh folder proyek ke server dan arahkan **Document Root** domain/subdomain ke folder **`public/`** (sehingga `src/`, `storage/`, dan `config.php` tidak dapat diakses langsung lewat web).

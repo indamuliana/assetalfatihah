@@ -152,7 +152,7 @@ function format_student_meta(?string $kelas, ?string $rombel, ?string $program, 
 {
     $parts = [];
     if ($kelas) {
-        $parts[] = 'Kelas ' . $kelas;
+        $parts[] = 'Kholaqoh ' . $kelas;
     }
     if ($rombel) {
         $parts[] = $rombel;

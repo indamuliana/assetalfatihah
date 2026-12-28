@@ -357,7 +357,7 @@ if ($path === '/rombels' && $method === 'POST') {
         json_err('Nama rombel wajib diisi.', 422);
     }
     if (!in_array($kelas, ['A', 'B', 'C'], true)) {
-        json_err('Kelas harus A, B, atau C.', 422);
+        json_err('Kholaqoh harus A, B, atau C.', 422);
     }
     if (!in_array($program, ['Unggulan', 'Reguler'], true)) {
         json_err('Program harus Unggulan atau Reguler.', 422);
@@ -535,7 +535,7 @@ if ($path === '/users' && $method === 'POST') {
     if ($role === 'santri') {
         $kelas = strtoupper(trim((string) ($b['kelas'] ?? 'A')));
         if (!in_array($kelas, ['A', 'B', 'C'], true)) {
-            json_err('Kelas siswa harus A, B, atau C.', 422);
+            json_err('Kholaqoh siswa harus A, B, atau C.', 422);
         }
         $program = trim((string) ($b['program'] ?? 'Reguler'));
         if (!in_array($program, ['Unggulan', 'Reguler'], true)) {
@@ -613,7 +613,7 @@ if (preg_match('#^/users/(\d+)$#', $path, $m) && $method === 'PUT') {
     if ($role === 'santri') {
         $kelas = strtoupper(trim((string) ($b['kelas'] ?? ($existing['kelas'] ?? 'A'))));
         if (!in_array($kelas, ['A', 'B', 'C'], true)) {
-            json_err('Kelas siswa harus A, B, atau C.', 422);
+            json_err('Kholaqoh siswa harus A, B, atau C.', 422);
         }
         $program = trim((string) ($b['program'] ?? ($existing['program'] ?? 'Reguler')));
         if (!in_array($program, ['Unggulan', 'Reguler'], true)) {
@@ -720,7 +720,7 @@ if ($path === '/students/template-csv' && $method === 'GET') {
     header('X-Content-Type-Options: nosniff');
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF");
-    fputcsv($out, ['nis', 'nama_lengkap', 'gender', 'kelas', 'program', 'rombel', 'password'], ',', '"', '');
+    fputcsv($out, ['nis', 'nama_lengkap', 'gender', 'kholaqoh', 'program', 'rombel', 'password'], ',', '"', '');
     fputcsv($out, ['2026101', 'Yusuf Ibrahim', 'Putra', 'A', 'Unggulan', 'Tahsin A-1', 'santri123'], ',', '"', '');
     fputcsv($out, ['2026102', 'Aisyah Rahma', 'Putri', 'B', 'Reguler', '', ''], ',', '"', '');
     fclose($out);
@@ -773,7 +773,7 @@ if ($path === '/students/export-csv' && $method === 'GET') {
     header('X-Content-Type-Options: nosniff');
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF");
-    fputcsv($out, ['nis', 'nama_lengkap', 'gender', 'kelas', 'program', 'rombel', 'status'], ',', '"', '');
+    fputcsv($out, ['nis', 'nama_lengkap', 'gender', 'kholaqoh', 'program', 'rombel', 'status'], ',', '"', '');
     foreach ($rows as $row) {
         $genderLabel = $row['gender'] === 'P' ? 'Putri' : 'Putra';
         $statusLabel = (int) $row['is_active'] === 1 ? 'Aktif' : 'Nonaktif';
@@ -848,7 +848,7 @@ if ($path === '/students/import-csv' && $method === 'POST') {
         'nis' => 'nis', 'username' => 'nis', 'nisn' => 'nis',
         'nama_lengkap' => 'nama_lengkap', 'nama' => 'nama_lengkap', 'full_name' => 'nama_lengkap',
         'gender' => 'gender', 'jenis_kelamin' => 'gender', 'jk' => 'gender',
-        'kelas' => 'kelas',
+        'kholaqoh' => 'kelas', 'kelas' => 'kelas',
         'program' => 'program',
         'rombel' => 'rombel', 'nama_rombel' => 'rombel',
         'password' => 'password', 'kata_sandi' => 'password',
@@ -904,7 +904,7 @@ if ($path === '/students/import-csv' && $method === 'POST') {
             $nis = $get('nis');
             $fullName = $get('nama_lengkap');
             $rawGender = strtolower($get('gender'));
-            $rawKelas = strtoupper(trim((string) preg_replace('/^kelas\s+/i', '', $get('kelas'))));
+            $rawKelas = strtoupper(trim((string) preg_replace('/^(kelas|kholaqoh)\s+/i', '', $get('kelas'))));
             $rawProgram = strtolower($get('program'));
             $rombelName = $get('rombel');
             $password = $get('password');
@@ -925,7 +925,7 @@ if ($path === '/students/import-csv' && $method === 'POST') {
             }
 
             if (!in_array($rawKelas, ['A', 'B', 'C'], true)) {
-                $errors[] = "Baris {$rowNum} ({$nis}): Kelas tidak valid (gunakan A, B, atau C).";
+                $errors[] = "Baris {$rowNum} ({$nis}): Kholaqoh tidak valid (gunakan A, B, atau C).";
                 continue;
             }
 
@@ -1095,7 +1095,7 @@ if ($path === '/recordings' && $method === 'POST') {
         $driveId = trim((string) ($settings['gdrive_shared_drive_id'] ?? ''));
         $rootName = trim((string) ($settings['gdrive_root_folder_name'] ?? 'ASSET_AlFatihah')) ?: 'ASSET_AlFatihah';
         $year = trim((string) ($settings['academic_year'] ?? '2026/2027'));
-        $kelasLabel = 'Kelas ' . ($student['kelas'] ?: 'Umum') . ' - ' . ($student['program'] ?: 'Reguler');
+        $kelasLabel = 'Kholaqoh ' . ($student['kelas'] ?: 'Umum') . ' - ' . ($student['program'] ?: 'Reguler');
         $rombelLabel = trim((string) ($student['rombel_name'] ?? '')) ?: 'Tanpa-Rombel';
         $fileName = sanitize_filename_part((string) $student['username'], 20)
             . '_' . sanitize_filename_part((string) $student['full_name'], 30)

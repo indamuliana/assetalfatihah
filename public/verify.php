@@ -87,7 +87,7 @@ function hv(string $s): string
                         <dd class="font-bold text-slate-900 text-right"><?= hv((string) $cert['student_name']) ?></dd>
                     </div>
                     <div class="py-3 flex justify-between gap-4">
-                        <dt class="text-slate-500">Kelas / Rombel / Program</dt>
+                        <dt class="text-slate-500">Kholaqoh / Rombel / Program</dt>
                         <dd class="font-medium text-slate-800 text-right"><?= hv(format_student_meta($cert['kelas_snapshot'], $cert['rombel_name_snapshot'], $cert['program_snapshot'])) ?></dd>
                     </div>
                     <div class="py-3 flex justify-between gap-4">
