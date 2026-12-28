@@ -1,0 +1,61 @@
+.arabic-text {
+    font-family: 'Amiri', serif;
+    direction: rtl;
+    line-height: 2.2;
+    letter-spacing: 0;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar matching rancangan.html */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.fade-in {
+    animation: fadeIn 0.22s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Masked mushaf mode during Bil-Ghaib recording */
+.mushaf-masked {
+    filter: blur(8px);
+    user-select: none;
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+/* Keep icons crisp inside buttons */
+button svg, a svg {
+    flex-shrink: 0;
+}
+
+input[type="range"] {
+    accent-color: #047857;
+}

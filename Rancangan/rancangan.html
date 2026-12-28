@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASSET AL FATIHAH - Asesmen dan Sertifikasi Tahsin Surat Al Fatihah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Amiri (for Arabic script) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            line-height: 2.2;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Login / Role Switcher Overlay -->
+    <div id="loginScreen"
+        class="fixed inset-0 z-50 bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 flex items-center justify-center p-4 overflow-y-auto">
+        <div
+            class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full overflow-hidden flex flex-col md:flex-row border border-emerald-100/20">
+            <!-- Left Branding Panel -->
+            <div
+                class="md:w-5/12 bg-emerald-800 text-white p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-700/50 rounded-full blur-2xl"></div>
+                <div class="absolute -left-12 -bottom-12 w-48 h-48 bg-amber-500/20 rounded-full blur-2xl"></div>
+                <div class="relative z-10">
+                    <div
+                        class="inline-flex items-center gap-2.5 bg-emerald-700/60 border border-emerald-500/30 px-3.5 py-1.5 rounded-full text-xs font-medium text-amber-300 mb-6">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                        <span>Wikrama Islamic Boarding School</span>
+                    </div>
+                    <h1 class="text-3xl font-bold tracking-tight mb-1">ASSET <span class="text-amber-400">AL
+                            FATIHAH</span></h1>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-amber-200/90 mb-4">Asesmen dan
+                        Sertifikasi Tahsin Surat Al Fatihah</p>
+                    <p class="text-emerald-100 text-sm leading-relaxed">Sistem asesmen, evaluasi, dan sertifikasi bacaan
+                        Al-Qur'an Surat Al-Fatihah berbasis rekaman video untuk santri, murid, ustadz/ustadzah, dan
+                        pimpinan.</p>
+                </div>
+                <div class="relative z-10 mt-8 pt-6 border-t border-emerald-700/60">
+                    <p class="arabic-text text-xl text-amber-300 text-right mb-1">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+                    </p>
+                    <p class="text-xs text-emerald-200/80">ASSET AL FATIHAH • Khairukum man ta'allamal Qur'ana wa
+                        'allamah.</p>
+                </div>
+            </div>
+
+            <!-- Right Role Selection Panel -->
+            <div class="md:w-7/12 p-8 md:p-10 flex flex-col justify-center">
+                <h2 class="text-xl font-bold text-slate-800 mb-1">Pilih Peran Masuk (Simulasi)</h2>
+                <p class="text-sm text-slate-500 mb-6">Klik salah satu kartu peran di bawah untuk mencoba hak akses yang
+                    berbeda:</p>
+
+                <div class="space-y-3.5">
+                    <!-- Role 1: Santri / Murid -->
+                    <button onclick="loginAs('santri')"
+                        class="w-full text-left p-4 rounded-2xl border-2 border-slate-100 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all group flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <i data-lucide="user-round" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-semibold text-slate-800 group-hover:text-emerald-800">User Pengguna
+                                    (Santri / Murid)</h3>
+                                <span
+                                    class="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">2
+                                    Menu</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Hanya akses menu <strong>Rekam Bacaan
+                                    Al-Fatihah</strong> dan <strong>Laporan Individu</strong> hasil asesmen.</p>
+                        </div>
+                    </button>
+
+                    <!-- Role 2: Ustadz / Penilai -->
+                    <button onclick="loginAs('penilai')"
+                        class="w-full text-left p-4 rounded-2xl border-2 border-slate-100 hover:border-amber-500 hover:bg-amber-50/50 transition-all group flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                            <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-semibold text-slate-800 group-hover:text-amber-800">User Penilai (Ustadz
+                                    / Ustadzah)</h3>
+                                <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">2
+                                    Menu</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Hanya akses menu <strong>Hasil Rekaman</strong>
+                                santri dan <strong>Penilaian (Skor & Catatan)</strong>.</p>
+                        </div>
+                    </button>
+
+                    <!-- Role 3: Admin / Pimpinan -->
+                    <button onclick="loginAs('admin')"
+                        class="w-full text-left p-4 rounded-2xl border-2 border-slate-100 hover:border-teal-600 hover:bg-teal-50/50 transition-all group flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 group-hover:bg-teal-700 group-hover:text-white transition-colors">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-semibold text-slate-800 group-hover:text-teal-800">Admin (Pimpinan
+                                    Wikrama IBS)</h3>
+                                <span
+                                    class="text-xs font-medium px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">Akses
+                                    Penuh</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Akses <strong>Semua Menu</strong>: Dashboard, Rekam,
+                                Hasil Rekaman, Penilaian, Laporan, & Manajemen Pengguna.</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Demo User Selector for Santri -->
+                <div
+                    class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                    <span>Akun Santri Aktif:</span>
+                    <select id="activeSantriSelect"
+                        class="bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <!-- Filled dynamically -->
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Layout -->
+    <div id="appShell" class="hidden flex-1 flex h-screen overflow-hidden">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden">
+        </div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar"
+            class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-emerald-900 text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
+            <!-- Brand -->
+            <div class="h-16 px-5 flex items-center justify-between border-b border-emerald-800">
+                <div class="flex items-center gap-2.5">
+                    <div
+                        class="w-9 h-9 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-bold shadow-sm">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm leading-tight">ASSET AL FATIHAH</div>
+                        <div class="text-[10px] text-emerald-300 leading-tight">Asesmen & Sertifikasi Tahsin</div>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar()" class="lg:hidden text-emerald-200 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Role Badge -->
+            <div class="px-4 py-4 border-b border-emerald-800/80">
+                <div class="bg-emerald-800/60 rounded-xl p-3 border border-emerald-700/50">
+                    <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold mb-1">Peran Aktif
+                    </div>
+                    <div id="sidebarRoleName" class="text-sm font-semibold text-amber-300 flex items-center gap-1.5">
+                    </div>
+                    <div id="sidebarUserName" class="text-xs text-emerald-100 mt-0.5 truncate"></div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu (Dynamic by Role) -->
+            <nav id="sidebarNav" class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+                <!-- Populated by JS -->
+            </nav>
+
+            <!-- Footer Actions -->
+            <div class="p-3 border-t border-emerald-800 space-y-1.5">
+                <button onclick="showLoginScreen()"
+                    class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-emerald-100 hover:bg-emerald-800 hover:text-white transition-colors">
+                    <i data-lucide="repeat" class="w-4 h-4 text-amber-400"></i>
+                    <span>Ganti Peran / Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- Top Header -->
+            <header
+                class="h-16 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleSidebar()"
+                        class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <h2 id="pageTitle" class="text-lg font-bold text-slate-800 leading-tight">Dashboard</h2>
+                        <p id="pageSubtitle" class="text-xs text-slate-500 hidden sm:block">Selamat datang di sistem
+                            asesmen bacaan Surat Al-Fatihah</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Quick Role Switcher Pill -->
+                    <div class="hidden md:flex items-center bg-slate-100 rounded-full p-1 text-xs font-medium">
+                        <button onclick="loginAs('santri')" id="pill-santri"
+                            class="px-3 py-1 rounded-full transition-all">Santri</button>
+                        <button onclick="loginAs('penilai')" id="pill-penilai"
+                            class="px-3 py-1 rounded-full transition-all">Penilai</button>
+                        <button onclick="loginAs('admin')" id="pill-admin"
+                            class="px-3 py-1 rounded-full transition-all">Admin</button>
+                    </div>
+                    <button onclick="resetDemoData()" title="Reset Data Demo"
+                        class="p-2 rounded-lg text-slate-400 hover:text-emerald-700 hover:bg-emerald-50 transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Content -->
+            <main id="mainContent" class="flex-1 overflow-y-auto p-4 lg:p-6">
+                <!-- Views injected here -->
+            </main>
+
+            <!-- App Footer -->
+            <footer
+                class="bg-white border-t border-slate-200 px-4 lg:px-6 py-3 text-center text-xs text-slate-500 shrink-0">
+                <span class="font-semibold text-emerald-800">ASSET AL FATIHAH</span> — Asesmen dan Sertifikasi Tahsin
+                Surat Al Fatihah &copy; 2026 Wikrama Islamic Boarding School
+            </footer>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Custom Modal for Adding User / Confirmation -->
+    <div id="customModal" class="fixed inset-0 z-[90] bg-slate-900/50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modalTitle" class="text-lg font-bold text-slate-800">Tambah Pengguna</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DATA SURAT AL-FATIHAH (7 Ayat + Terjemahan)
+        // ============================================================
+        const AL_FATIHAH = [
+            { num: '١', arab: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ', latin: 'Bismillāhir-raḥmānir-raḥīm', arti: 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.' },
+            { num: '٢', arab: 'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ', latin: 'Al-ḥamdu lillāhi rabbil-‘ālamīn', arti: 'Segala puji bagi Allah, Tuhan seluruh alam.' },
+            { num: '٣', arab: 'الرَّحْمٰنِ الرَّحِيْمِۙ', latin: 'Ar-raḥmānir-raḥīm', arti: 'Yang Maha Pengasih, Maha Penyayang.' },
+            { num: '٤', arab: 'مٰلِكِ يَوْمِ الدِّيْنِۗ', latin: 'Māliki yaumid-dīn', arti: 'Pemilik hari pembalasan.' },
+            { num: '٥', arab: 'اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ', latin: 'Iyyāka na‘budu wa iyyāka nasta‘īn', arti: 'Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.' },
+            { num: '٦', arab: 'اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ', latin: 'Ihdinaṣ-ṣirāṭal-mustaqīm', arti: 'Tunjukilah kami jalan yang lurus.' },
+            { num: '٧', arab: 'صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ', latin: 'Ṣirāṭallażīna an‘amta ‘alaihim gairil-magḍūbi ‘alaihim wa laḍ-ḍāllīn', arti: '(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.' }
+        ];
+
+        // ============================================================
+        // DEFAULT DUMMY DATA & STATE MANAGEMENT
+        // ============================================================
+        const DEFAULT_USERS = [
+            { id: 'u1', name: 'Ahmad Fulan', role: 'santri', kelas: 'Kelas A - Putra', nis: '2026001' },
+            { id: 'u2', name: 'Siti Fulanah', role: 'santri', kelas: 'Kelas A - Putri', nis: '2026002' },
+            { id: 'u3', name: 'Muhammad Ridho', role: 'santri', kelas: 'Kelas B - Putra', nis: '2025014' },
+            { id: 'u4', name: 'Fatimah Az-Zahra', role: 'santri', kelas: 'Kelas B - Putri', nis: '2025019' },
+            { id: 'p1', name: 'Ustadz Ikhsan Al Hafidz', role: 'penilai', kelas: 'Penguji Tahsin Putra', nis: 'G-01' },
+            { id: 'p2', name: 'Ustadzah Maskanah', role: 'penilai', kelas: 'Penguji Tahsin Putri', nis: 'G-02' },
+            { id: 'a1', name: 'Ustadz Kunedi', role: 'admin', kelas: 'Pimpinan Wikrama IBS', nis: 'ADM-01' }
+        ];
+
+        const DEFAULT_RECORDINGS = [
+            {
+                id: 'rec-101',
+                userId: 'u1',
+                userName: 'Ahmad Fauzan',
+                kelas: 'Kelas 7A - Putra',
+                date: '2026-12-27 08:15',
+                duration: '00:52',
+                videoUrl: '', // Empty uses simulated player card
+                isDemo: true,
+                status: 'sudah_dinilai',
+                assessorName: 'Ustadz H. Abdurrahman',
+                assessedAt: '2026-12-27 14:20',
+                scores: { tajwid: 90, makhraj: 85, kelancaran: 88, fashahah: 89 },
+                finalScore: 88,
+                notes: 'Bacaan sudah sangat baik dan tartil. Perhatikan panjang mad lazim pada ayat ke-7 (wa laḍ-ḍāllīn) agar konsisten 6 harakat, serta perjelas tasydid pada kata Iyyāka.'
+            },
+            {
+                id: 'rec-102',
+                userId: 'u2',
+                userName: 'Siti Aisyah Putri',
+                kelas: 'Kelas 7B - Putri',
+                date: '2026-12-27 10:30',
+                duration: '00:48',
+                videoUrl: '',
+                isDemo: true,
+                status: 'sudah_dinilai',
+                assessorName: 'Ustadzah Hj. Khadijah',
+                assessedAt: '2026-12-27 16:05',
+                scores: { tajwid: 94, makhraj: 92, kelancaran: 95, fashahah: 95 },
+                finalScore: 94,
+                notes: 'MasyaAllah, makhraj huruf dan tempo bacaan sangat tepat dan merdu. Pertahankan kualitas bacaan dan lanjutkan ke setoran hafalan Juz 30.'
+            },
+            {
+                id: 'rec-103',
+                userId: 'u3',
+                userName: 'Muhammad Rizqi',
+                kelas: 'Kelas 8A - Putra',
+                date: '2026-12-28 07:45',
+                duration: '00:55',
+                videoUrl: '',
+                isDemo: true,
+                status: 'menunggu',
+                assessorName: '',
+                assessedAt: '',
+                scores: { tajwid: 0, makhraj: 0, kelancaran: 0, fashahah: 0 },
+                finalScore: 0,
+                notes: ''
+            },
+            {
+                id: 'rec-104',
+                userId: 'u4',
+                userName: 'Fatimah Az-Zahra',
+                kelas: 'Kelas 8B - Putri',
+                date: '2026-12-28 08:20',
+                duration: '00:50',
+                videoUrl: '',
+                isDemo: true,
+                status: 'menunggu',
+                assessorName: '',
+                assessedAt: '',
+                scores: { tajwid: 0, makhraj: 0, kelancaran: 0, fashahah: 0 },
+                finalScore: 0,
+                notes: ''
+            }
+        ];
+
+        // Global State
+        let state = {
+            currentRole: null, // 'santri' | 'penilai' | 'admin'
+            activeSantriId: 'u1',
+            currentView: '',
+            selectedRecordingId: null,
+            filterStatus: 'semua',
+            passingScore: 75,
+            users: [],
+            recordings: []
+        };
+
+        // In-memory Blob URLs for current session videos (since localStorage can't store big videos)
+        let sessionVideoBlobs = {};
+
+        // MediaRecorder variables
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let mediaStream = null;
+        let recordTimerInterval = null;
+        let recordSeconds = 0;
+        let previewBlob = null;
+        let previewUrl = null;
+
+        // Load data from localStorage safely
+        function loadData() {
+            try {
+                const savedUsers = localStorage.getItem('tahsin_users');
+                const savedRecs = localStorage.getItem('tahsin_recordings');
+                const savedKkm = localStorage.getItem('tahsin_passing_score');
+                state.users = savedUsers ? JSON.parse(savedUsers) : JSON.parse(JSON.stringify(DEFAULT_USERS));
+                state.recordings = savedRecs ? JSON.parse(savedRecs) : JSON.parse(JSON.stringify(DEFAULT_RECORDINGS));
+                state.passingScore = savedKkm ? parseInt(savedKkm, 10) : 75;
+            } catch (e) {
+                state.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+                state.recordings = JSON.parse(JSON.stringify(DEFAULT_RECORDINGS));
+                state.passingScore = 75;
+            }
+            populateSantriSelect();
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('tahsin_users', JSON.stringify(state.users));
+                localStorage.setItem('tahsin_passing_score', String(state.passingScore));
+                // Don't save blob URLs in localStorage
+                const cleanRecs = state.recordings.map(r => ({
+                    ...r,
+                    videoUrl: r.videoUrl && r.videoUrl.startsWith('blob:') ? '' : r.videoUrl
+                }));
+                localStorage.setItem('tahsin_recordings', JSON.stringify(cleanRecs));
+            } catch (e) {
+                console.warn('Gagal menyimpan ke localStorage:', e);
+            }
+        }
+
+        function resetDemoData() {
+            showConfirmModal(
+                'Reset Data Demo?',
+                'Semua rekaman baru, penilaian, dan pengaturan standar nilai lulus akan dikembalikan ke data contoh awal.',
+                () => {
+                    localStorage.removeItem('tahsin_users');
+                    localStorage.removeItem('tahsin_recordings');
+                    localStorage.removeItem('tahsin_passing_score');
+                    sessionVideoBlobs = {};
+                    loadData();
+                    renderView();
+                    showToast('Data demo berhasil direset.', 'info');
+                }
+            );
+        }
+
+        function populateSantriSelect() {
+            const select = document.getElementById('activeSantriSelect');
+            if (!select) return;
+            const santriList = state.users.filter(u => u.role === 'santri');
+            select.innerHTML = santriList.map(s =>
+                `<option value="${s.id}" ${s.id === state.activeSantriId ? 'selected' : ''}>${s.name} (${s.kelas})</option>`
+            ).join('');
+            select.onchange = (e) => {
+                state.activeSantriId = e.target.value;
+            };
+        }
+
+        // ============================================================
+        // ROLE & NAVIGATION DEFINITIONS (STRICT ACCESS CONTROL)
+        // ============================================================
+        const MENUS_BY_ROLE = {
+            santri: [
+                { id: 'rekam', label: 'Rekam Bacaan Al-Fatihah', icon: 'video', subtitle: 'Rekam video langsung atau unggah file bacaan Surat Al-Fatihah' },
+                { id: 'laporan', label: 'Laporan Individu', icon: 'file-text', subtitle: 'Riwayat rekaman dan hasil evaluasi dari Ustadz/Ustadzah' }
+            ],
+            penilai: [
+                { id: 'hasil_rekaman', label: 'Hasil Rekaman', icon: 'film', subtitle: 'Daftar video rekaman bacaan santri yang masuk' },
+                { id: 'penilaian', label: 'Penilaian (Skor & Catatan)', icon: 'award', subtitle: 'Putar video dan berikan rubrik skor serta catatan evaluasi' }
+            ],
+            admin: [
+                { id: 'dashboard', label: 'Dashboard Ringkasan', icon: 'layout-dashboard', subtitle: 'Statistik dan ikhtisar asesmen bacaan Al-Fatihah' },
+                { id: 'rekam', label: 'Rekam Bacaan Al-Fatihah', icon: 'video', subtitle: 'Rekam video langsung atau unggah file bacaan Surat Al-Fatihah' },
+                { id: 'hasil_rekaman', label: 'Hasil Rekaman', icon: 'film', subtitle: 'Daftar video rekaman bacaan santri yang masuk' },
+                { id: 'penilaian', label: 'Penilaian (Skor & Catatan)', icon: 'award', subtitle: 'Putar video dan berikan rubrik skor serta catatan evaluasi' },
+                { id: 'laporan', label: 'Laporan Individu', icon: 'file-text', subtitle: 'Laporan lengkap hasil evaluasi santri' },
+                { id: 'manajemen', label: 'Manajemen Pengguna', icon: 'users', subtitle: 'Kelola data santri, murid, penilai, dan kelas' }
+            ]
+        };
+
+        function getActiveUser() {
+            if (state.currentRole === 'santri') {
+                return state.users.find(u => u.id === state.activeSantriId) || state.users.find(u => u.role === 'santri');
+            }
+            if (state.currentRole === 'penilai') {
+                return state.users.find(u => u.role === 'penilai');
+            }
+            return state.users.find(u => u.role === 'admin');
+        }
+
+        function loginAs(role) {
+            stopCameraStream();
+            state.currentRole = role;
+            const menus = MENUS_BY_ROLE[role];
+            state.currentView = menus[0].id;
+
+            // If penilai goes straight to penilaian, pick first unassessed
+            if (role === 'penilai' && !state.selectedRecordingId) {
+                const pending = state.recordings.find(r => r.status === 'menunggu');
+                state.selectedRecordingId = pending ? pending.id : (state.recordings[0]?.id || null);
+            }
+
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+
+            updateRoleUI();
+            renderSidebar();
+            renderView();
+            showToast(`Masuk sebagai ${roleLabel(role)}`, 'success');
+        }
+
+        function showLoginScreen() {
+            stopCameraStream();
+            populateSantriSelect();
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('appShell').classList.add('hidden');
+        }
+
+        function roleLabel(role) {
+            if (role === 'santri') return 'Santri / Murid';
+            if (role === 'penilai') return 'Ustadz / Penilai';
+            return 'Admin / Pimpinan';
+        }
+
+        function updateRoleUI() {
+            const user = getActiveUser();
+            document.getElementById('sidebarRoleName').innerHTML = `<i data-lucide="badge-check" class="w-4 h-4"></i> ${roleLabel(state.currentRole)}`;
+            document.getElementById('sidebarUserName').textContent = user ? `${user.name} • ${user.kelas}` : '';
+
+            ['santri', 'penilai', 'admin'].forEach(r => {
+                const pill = document.getElementById(`pill-${r}`);
+                if (!pill) return;
+                if (r === state.currentRole) {
+                    pill.className = 'px-3 py-1 rounded-full bg-emerald-700 text-white shadow-sm transition-all';
+                } else {
+                    pill.className = 'px-3 py-1 rounded-full text-slate-600 hover:text-emerald-700 transition-all';
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById('sidebarNav');
+            const menus = MENUS_BY_ROLE[state.currentRole] || [];
+            nav.innerHTML = menus.map(m => {
+                const active = state.currentView === m.id;
+                let badge = '';
+                if (m.id === 'hasil_rekaman') {
+                    const count = state.recordings.filter(r => r.status === 'menunggu').length;
+                    if (count > 0) {
+                        badge = `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full ${active ? 'bg-amber-400 text-emerald-950' : 'bg-amber-500/20 text-amber-300'}">${count}</span>`;
+                    }
+                }
+                return `
+                    <button onclick="navigateTo('${m.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${active ? 'bg-emerald-700 text-white shadow-sm' : 'text-emerald-100/90 hover:bg-emerald-800/70 hover:text-white'}">
+                        <i data-lucide="${m.icon}" class="w-4 h-4 ${active ? 'text-amber-300' : 'text-emerald-300'}"></i>
+                        <span class="truncate">${m.label}</span>
+                        ${badge}
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function navigateTo(viewId) {
+            stopCameraStream();
+            state.currentView = viewId;
+            renderSidebar();
+            renderView();
+            // Close mobile sidebar if open
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebarBackdrop');
+            if (!sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                sb.classList.add('-translate-x-full');
+                bd.classList.add('hidden');
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarBackdrop').classList.toggle('hidden');
+        }
+
+        // ============================================================
+        // HELPER: PREDIKAT NILAI
+        // ============================================================
+        function getPredikat(score) {
+            if (score >= 90) return { label: 'Mumtaz (Sangat Baik)', color: 'emerald' };
+            if (score >= 80) return { label: 'Jayyid Jiddan (Baik Sekali)', color: 'teal' };
+            if (score >= 70) return { label: 'Jayyid (Baik)', color: 'amber' };
+            if (score >= 60) return { label: 'Maqbul (Cukup)', color: 'orange' };
+            return { label: 'Perlu Bimbingan', color: 'rose' };
+        }
+
+        // ============================================================
+        // VIEW RENDERER
+        // ============================================================
+        function renderView() {
+            const menus = MENUS_BY_ROLE[state.currentRole];
+            const activeMenu = menus.find(m => m.id === state.currentView) || menus[0];
+            document.getElementById('pageTitle').textContent = activeMenu.label;
+            document.getElementById('pageSubtitle').textContent = activeMenu.subtitle;
+
+            const container = document.getElementById('mainContent');
+            switch (state.currentView) {
+                case 'dashboard':
+                    container.innerHTML = renderDashboardView();
+                    break;
+                case 'rekam':
+                    container.innerHTML = renderRekamView();
+                    break;
+                case 'hasil_rekaman':
+                    container.innerHTML = renderHasilRekamanView();
+                    break;
+                case 'penilaian':
+                    container.innerHTML = renderPenilaianView();
+                    attachPenilaianListeners();
+                    break;
+                case 'laporan':
+                    container.innerHTML = renderLaporanView();
+                    break;
+                case 'manajemen':
+                    container.innerHTML = renderManajemenView();
+                    break;
+            }
+            lucide.createIcons();
+        }
+
+        // ------------------------------------------------------------
+        // VIEW 1: DASHBOARD ADMIN
+        // ------------------------------------------------------------
+        function renderDashboardView() {
+            const totalSantri = state.users.filter(u => u.role === 'santri').length;
+            const totalRec = state.recordings.length;
+            const dinilai = state.recordings.filter(r => r.status === 'sudah_dinilai');
+            const menunggu = state.recordings.filter(r => r.status === 'menunggu');
+            const lulus = dinilai.filter(r => r.finalScore >= state.passingScore);
+            const passRate = dinilai.length ? Math.round((lulus.length / dinilai.length) * 100) : 0;
+            const avgScore = dinilai.length
+                ? Math.round(dinilai.reduce((acc, r) => acc + r.finalScore, 0) / dinilai.length)
+                : 0;
+
+            return `
+                <div class="space-y-6 fade-in max-w-6xl mx-auto">
+                    <!-- Welcome Banner -->
+                    <div class="bg-gradient-to-r from-emerald-800 to-teal-700 rounded-3xl p-6 md:p-8 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-white/15 rounded-full text-xs font-medium text-amber-300 mb-3">ASSET AL FATIHAH • Panel Pimpinan</span>
+                            <h3 class="text-2xl font-bold mb-1">Assalamu'alaikum, ${getActiveUser().name}</h3>
+                            <p class="text-emerald-100 text-sm">Asesmen dan Sertifikasi Tahsin Surat Al Fatihah — Standar Nilai Lulus saat ini: <strong class="text-amber-300">${state.passingScore}</strong>.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="navigateTo('hasil_rekaman')" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-semibold text-sm rounded-xl transition-colors flex items-center gap-2">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i> Lihat Rekaman
+                            </button>
+                            <button onclick="navigateTo('manajemen')" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-medium text-sm rounded-xl transition-colors flex items-center gap-2">
+                                <i data-lucide="user-plus" class="w-4 h-4"></i> Kelola Pengguna & KKM
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Santri</span>
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+                            </div>
+                            <div class="text-3xl font-bold text-slate-800">${totalSantri}</div>
+                            <p class="text-xs text-slate-500 mt-1">Terdaftar di sistem</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rekaman Masuk</span>
+                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="video" class="w-5 h-5"></i></div>
+                            </div>
+                            <div class="text-3xl font-bold text-slate-800">${totalRec}</div>
+                            <p class="text-xs text-slate-500 mt-1">${dinilai.length} sudah dinilai • ${menunggu.length} menunggu</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Kelulusan Sertifikasi</span>
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="award" class="w-5 h-5"></i></div>
+                            </div>
+                            <div class="text-3xl font-bold text-amber-600">${passRate}%</div>
+                            <p class="text-xs text-slate-500 mt-1">${lulus.length} dari ${dinilai.length} santri dinilai lulus</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rata-rata Skor</span>
+                                <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
+                            </div>
+                            <div class="text-3xl font-bold text-emerald-700">${avgScore}<span class="text-base font-normal text-slate-400">/100</span></div>
+                            <p class="text-xs text-emerald-600 font-medium mt-1">${dinilai.length ? getPredikat(avgScore).label : 'Belum ada nilai'}</p>
+                        </div>
+                    </div>
+
+                    <!-- Recent Recordings Table -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                            <h4 class="font-bold text-slate-800">Aktivitas Rekaman Terbaru</h4>
+                            <button onclick="navigateTo('hasil_rekaman')" class="text-xs font-semibold text-emerald-700 hover:underline">Lihat Semua →</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
+                                    <tr>
+                                        <th class="px-6 py-3 font-semibold">Santri / Murid</th>
+                                        <th class="px-6 py-3 font-semibold">Kelas</th>
+                                        <th class="px-6 py-3 font-semibold">Waktu Kirim</th>
+                                        <th class="px-6 py-3 font-semibold">Status</th>
+                                        <th class="px-6 py-3 font-semibold text-right">Skor Akhir</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${state.recordings.slice(0, 5).map(r => `
+                                        <tr class="hover:bg-slate-50/70 transition-colors">
+                                            <td class="px-6 py-3.5 font-medium text-slate-800">${r.userName}</td>
+                                            <td class="px-6 py-3.5 text-slate-500">${r.kelas}</td>
+                                            <td class="px-6 py-3.5 text-slate-500">${r.date}</td>
+                                            <td class="px-6 py-3.5">
+                                                ${r.status === 'sudah_dinilai'
+                    ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Sudah Dinilai</span>'
+                    : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700"><i data-lucide="clock" class="w-3.5 h-3.5"></i> Menunggu Penilaian</span>'}
+                                            </td>
+                                            <td class="px-6 py-3.5 text-right font-bold ${r.status === 'sudah_dinilai' ? 'text-emerald-700' : 'text-slate-400'}">
+                                                ${r.status === 'sudah_dinilai' ? r.finalScore : '-'}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ------------------------------------------------------------
+        // VIEW 2: REKAM BACAAN SURAT AL-FATIHAH (Santri & Admin)
+        // ------------------------------------------------------------
+        function renderRekamView() {
+            const santriList = state.users.filter(u => u.role === 'santri');
+            const activeUser = getActiveUser();
+
+            return `
+                <div class="max-w-6xl mx-auto fade-in">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Left: Video Recorder / Uploader -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                                <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-bold text-slate-800">Studio Rekam Bacaan</h3>
+                                        <p class="text-xs text-slate-500">Rekam langsung dari kamera atau unggah file video</p>
+                                    </div>
+                                    <div id="recordingBadge" class="hidden items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping"></span>
+                                        <span id="recordTimer">00:00</span>
+                                    </div>
+                                </div>
+
+                                <!-- Video Viewport -->
+                                <div class="p-4">
+                                    <div class="relative bg-slate-900 rounded-2xl overflow-hidden aspect-video flex items-center justify-center">
+                                        <video id="cameraPreview" autoplay muted playsinline class="w-full h-full object-cover hidden"></video>
+                                        <video id="recordedPreview" controls playsinline class="w-full h-full object-contain hidden"></video>
+
+                                        <div id="cameraPlaceholder" class="text-center p-6 text-slate-400">
+                                            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-slate-800 flex items-center justify-center text-emerald-400">
+                                                <i data-lucide="camera" class="w-8 h-8"></i>
+                                            </div>
+                                            <p class="text-sm font-medium text-slate-200">Kamera Belum Aktif</p>
+                                            <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto">Klik <strong>Aktifkan Kamera</strong> untuk merekam langsung, atau gunakan tombol <strong>Upload File Video</strong> di bawah.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Recorder Controls -->
+                                    <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                                        <button id="btnStartCamera" onclick="startCamera()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold flex items-center gap-2 transition-colors shadow-sm">
+                                            <i data-lucide="camera" class="w-4 h-4"></i> Aktifkan Kamera
+                                        </button>
+                                        <button id="btnStartRecord" onclick="startRecording()" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold flex items-center gap-2 transition-colors shadow-sm">
+                                            <i data-lucide="circle-dot" class="w-4 h-4"></i> Mulai Rekam
+                                        </button>
+                                        <button id="btnStopRecord" onclick="stopRecording()" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold flex items-center gap-2 transition-colors shadow-sm">
+                                            <i data-lucide="square" class="w-4 h-4"></i> Stop Rekam
+                                        </button>
+                                        <button id="btnRetake" onclick="retakeVideo()" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold flex items-center gap-2 transition-colors">
+                                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Ulangi
+                                        </button>
+
+                                        <!-- Upload File Video Alternative -->
+                                        <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold flex items-center gap-2 transition-colors">
+                                            <i data-lucide="upload" class="w-4 h-4"></i> Upload File Video
+                                            <input type="file" accept="video/*" onchange="handleFileUpload(event)" class="hidden">
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Submit Form -->
+                                <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div class="text-xs text-slate-600">
+                                        ${state.currentRole === 'admin' ? `
+                                            <label class="font-semibold block mb-1">Atas Nama Santri:</label>
+                                            <select id="uploadSantriSelect" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800">
+                                                ${santriList.map(s => `<option value="${s.id}">${s.name} (${s.kelas})</option>`).join('')}
+                                            </select>
+                                        ` : `
+                                            Pengirim: <strong class="text-slate-800">${activeUser.name}</strong> (${activeUser.kelas})
+                                        `}
+                                    </div>
+                                    <button id="btnSubmitVideo" onclick="submitRecording()" disabled class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-sm">
+                                        <i data-lucide="send" class="w-4 h-4"></i> Upload & Kirim Rekaman
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Panduan Teks Surat Al-Fatihah -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white rounded-3xl border border-emerald-100 shadow-sm overflow-hidden sticky top-4">
+                                <div class="bg-emerald-800 px-6 py-4 text-white flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-bold text-base">Panduan Surat Al-Fatihah</h3>
+                                        <p class="text-xs text-emerald-200">7 Ayat • Makkiyah</p>
+                                    </div>
+                                    <span class="arabic-text text-xl text-amber-300">الفاتحة</span>
+                                </div>
+                                <div class="p-4 max-h-[540px] overflow-y-auto divide-y divide-emerald-50">
+                                    ${AL_FATIHAH.map(ayah => `
+                                        <div class="py-3.5 px-2 hover:bg-emerald-50/40 rounded-xl transition-colors">
+                                            <div class="flex items-start gap-3">
+                                                <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 font-arabic text-sm font-bold flex items-center justify-center shrink-0 mt-1">${ayah.num}</span>
+                                                <div class="flex-1 text-right">
+                                                    <p class="arabic-text text-2xl text-slate-900 font-bold mb-1">${ayah.arab}</p>
+                                                    <p class="text-xs text-emerald-700 font-medium text-left">${ayah.latin}</p>
+                                                    <p class="text-xs text-slate-500 text-left mt-0.5">${ayah.arti}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Camera & MediaRecorder Logic
+        async function startCamera() {
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showToast('Browser tidak mendukung kamera. Gunakan tombol Upload File Video.', 'error');
+                    return;
+                }
+                mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                const cam = document.getElementById('cameraPreview');
+                const rec = document.getElementById('recordedPreview');
+                const ph = document.getElementById('cameraPlaceholder');
+
+                cam.srcObject = mediaStream;
+                cam.classList.remove('hidden');
+                rec.classList.add('hidden');
+                ph.classList.add('hidden');
+
+                document.getElementById('btnStartCamera').classList.add('hidden');
+                document.getElementById('btnStartRecord').classList.remove('hidden');
+                document.getElementById('btnRetake').classList.add('hidden');
+                document.getElementById('btnSubmitVideo').disabled = true;
+                showToast('Kamera aktif. Siap merekam bacaan.', 'info');
+            } catch (err) {
+                showToast('Izin kamera ditolak atau tidak tersedia. Gunakan opsi Upload File Video.', 'error');
+            }
+        }
+
+        function stopCameraStream() {
+            if (recordTimerInterval) {
+                clearInterval(recordTimerInterval);
+                recordTimerInterval = null;
+            }
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+                mediaStream = null;
+            }
+        }
+
+        function startRecording() {
+            if (!mediaStream) return;
+            recordedChunks = [];
+            try {
+                mediaRecorder = new MediaRecorder(mediaStream);
+            } catch (e) {
+                showToast('MediaRecorder tidak didukung di browser ini.', 'error');
+                return;
+            }
+
+            mediaRecorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+            };
+
+            mediaRecorder.onstop = () => {
+                previewBlob = new Blob(recordedChunks, { type: 'video/webm' });
+                if (previewUrl) URL.revokeObjectURL(previewUrl);
+                previewUrl = URL.createObjectURL(previewBlob);
+
+                const cam = document.getElementById('cameraPreview');
+                const rec = document.getElementById('recordedPreview');
+                if (cam && rec) {
+                    cam.classList.add('hidden');
+                    rec.src = previewUrl;
+                    rec.classList.remove('hidden');
+                }
+                stopCameraStream();
+                const btnSubmit = document.getElementById('btnSubmitVideo');
+                if (btnSubmit) btnSubmit.disabled = false;
+                document.getElementById('btnStopRecord')?.classList.add('hidden');
+                document.getElementById('btnRetake')?.classList.remove('hidden');
+                document.getElementById('recordingBadge')?.classList.add('hidden');
+            };
+
+            mediaRecorder.start();
+            recordSeconds = 0;
+            const badge = document.getElementById('recordingBadge');
+            const timerEl = document.getElementById('recordTimer');
+            badge.classList.remove('hidden');
+            badge.classList.add('flex');
+            timerEl.textContent = '00:00';
+
+            recordTimerInterval = setInterval(() => {
+                recordSeconds++;
+                const m = String(Math.floor(recordSeconds / 60)).padStart(2, '0');
+                const s = String(recordSeconds % 60).padStart(2, '0');
+                if (timerEl) timerEl.textContent = `${m}:${s}`;
+            }, 1000);
+
+            document.getElementById('btnStartRecord').classList.add('hidden');
+            document.getElementById('btnStopRecord').classList.remove('hidden');
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+            if (recordTimerInterval) {
+                clearInterval(recordTimerInterval);
+                recordTimerInterval = null;
+            }
+        }
+
+        function retakeVideo() {
+            previewBlob = null;
+            recordSeconds = 0;
+            startCamera();
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            stopCameraStream();
+            previewBlob = file;
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            previewUrl = URL.createObjectURL(file);
+
+            const cam = document.getElementById('cameraPreview');
+            const rec = document.getElementById('recordedPreview');
+            const ph = document.getElementById('cameraPlaceholder');
+
+            cam.classList.add('hidden');
+            ph.classList.add('hidden');
+            rec.src = previewUrl;
+            rec.classList.remove('hidden');
+            rec.onloadedmetadata = () => {
+                recordSeconds = Math.round(rec.duration || 45);
+            };
+
+            document.getElementById('btnStartCamera').classList.add('hidden');
+            document.getElementById('btnStartRecord').classList.add('hidden');
+            document.getElementById('btnStopRecord').classList.add('hidden');
+            document.getElementById('btnRetake').classList.remove('hidden');
+            document.getElementById('btnSubmitVideo').disabled = false;
+            showToast(`File "${file.name}" siap dikirim.`, 'success');
+        }
+
+        function submitRecording() {
+            if (!previewBlob) {
+                showToast('Belum ada video yang direkam atau diunggah.', 'error');
+                return;
+            }
+            let sender = getActiveUser();
+            if (state.currentRole === 'admin') {
+                const selectEl = document.getElementById('uploadSantriSelect');
+                if (selectEl) {
+                    sender = state.users.find(u => u.id === selectEl.value) || sender;
+                }
+            }
+
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const dateStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+            const durStr = `${pad(Math.floor((recordSeconds || 45) / 60))}:${pad((recordSeconds || 45) % 60)}`;
+            const newId = 'rec-' + Date.now();
+
+            // Store blob URL in memory for playback across role switches in this session
+            sessionVideoBlobs[newId] = previewUrl;
+
+            const newRec = {
+                id: newId,
+                userId: sender.id,
+                userName: sender.name,
+                kelas: sender.kelas,
+                date: dateStr,
+                duration: durStr,
+                videoUrl: '',
+                isDemo: false,
+                status: 'menunggu',
+                assessorName: '',
+                assessedAt: '',
+                scores: { tajwid: 0, makhraj: 0, kelancaran: 0, fashahah: 0 },
+                finalScore: 0,
+                notes: ''
+            };
+
+            state.recordings.unshift(newRec);
+            saveData();
+            previewBlob = null;
+            showToast('Rekaman bacaan Al-Fatihah berhasil dikirim!', 'success');
+
+            if (state.currentRole === 'santri') {
+                navigateTo('laporan');
+            } else {
+                navigateTo('hasil_rekaman');
+            }
+        }
+
+        // ------------------------------------------------------------
+        // VIEW 3: HASIL REKAMAN (Penilai & Admin)
+        // ------------------------------------------------------------
+        function renderHasilRekamanView() {
+            const filtered = state.recordings.filter(r => {
+                if (state.filterStatus === 'menunggu') return r.status === 'menunggu';
+                if (state.filterStatus === 'sudah_dinilai') return r.status === 'sudah_dinilai';
+                return true;
+            });
+
+            return `
+                <div class="max-w-6xl mx-auto space-y-5 fade-in">
+                    <!-- Filter Bar -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="setFilter('semua')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all ${state.filterStatus === 'semua' ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                                Semua (${state.recordings.length})
+                            </button>
+                            <button onclick="setFilter('menunggu')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all ${state.filterStatus === 'menunggu' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-700 hover:bg-amber-100'}">
+                                Belum Dinilai (${state.recordings.filter(r => r.status === 'menunggu').length})
+                            </button>
+                            <button onclick="setFilter('sudah_dinilai')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all ${state.filterStatus === 'sudah_dinilai' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">
+                                Sudah Dinilai (${state.recordings.filter(r => r.status === 'sudah_dinilai').length})
+                            </button>
+                        </div>
+                        <span class="text-xs text-slate-500">Klik tombol <strong>Nilai</strong> untuk memutar & memberi skor</span>
+                    </div>
+
+                    <!-- Cards Grid -->
+                    ${filtered.length === 0 ? `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-400">
+                            <i data-lucide="film" class="w-10 h-10 mx-auto mb-2 opacity-50"></i>
+                            <p class="text-sm font-medium">Tidak ada rekaman pada filter ini.</p>
+                        </div>
+                    ` : `
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${filtered.map(r => `
+                                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col hover:border-emerald-300 transition-all">
+                                    <!-- Simulated Video Thumbnail -->
+                                    <div class="relative bg-gradient-to-br from-emerald-900 to-slate-900 h-40 flex items-center justify-center">
+                                        <div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-white">
+                                            <i data-lucide="play" class="w-5 h-5 ml-0.5"></i>
+                                        </div>
+                                        <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/60 text-white text-[11px] font-medium">${r.duration}</span>
+                                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${r.status === 'sudah_dinilai' ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-emerald-950'}">
+                                            ${r.status === 'sudah_dinilai' ? 'Sudah Dinilai' : 'Menunggu'}
+                                        </span>
+                                    </div>
+                                    <div class="p-4 flex-1 flex flex-col">
+                                        <div class="flex items-start justify-between gap-2">
+                                            <div>
+                                                <h4 class="font-bold text-slate-800">${r.userName}</h4>
+                                                <p class="text-xs text-slate-500">${r.kelas}</p>
+                                            </div>
+                                            ${r.status === 'sudah_dinilai' ? `
+                                                <div class="text-right">
+                                                    <div class="text-lg font-bold text-emerald-700 leading-none">${r.finalScore}</div>
+                                                    <div class="text-[10px] text-slate-400">Skor</div>
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                        <div class="text-[11px] text-slate-400 mt-3 flex items-center gap-1.5">
+                                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${r.date}
+                                        </div>
+                                        <button onclick="openPenilaian('${r.id}')" class="mt-4 w-full py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 ${r.status === 'sudah_dinilai' ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'bg-emerald-700 hover:bg-emerald-800 text-white'}">
+                                            <i data-lucide="${r.status === 'sudah_dinilai' ? 'edit-3' : 'award'}" class="w-4 h-4"></i>
+                                            ${r.status === 'sudah_dinilai' ? 'Lihat / Edit Nilai' : 'Beri Penilaian'}
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function setFilter(status) {
+            state.filterStatus = status;
+            renderView();
+        }
+
+        function openPenilaian(recId) {
+            state.selectedRecordingId = recId;
+            navigateTo('penilaian');
+        }
+
+        // ------------------------------------------------------------
+        // VIEW 4: PENILAIAN (SKOR & CATATAN) - Penilai & Admin
+        // ------------------------------------------------------------
+        function renderPenilaianView() {
+            const rec = state.recordings.find(r => r.id === state.selectedRecordingId) || state.recordings[0];
+            if (!rec) {
+                return `<div class="bg-white rounded-2xl p-10 text-center text-slate-500">Belum ada rekaman untuk dinilai.</div>`;
+            }
+            const blobUrl = sessionVideoBlobs[rec.id];
+            const tajwid = rec.scores.tajwid || 80;
+            const makhraj = rec.scores.makhraj || 80;
+            const kelancaran = rec.scores.kelancaran || 80;
+            const fashahah = rec.scores.fashahah || 80;
+            const calcFinal = Math.round((tajwid + makhraj + kelancaran + fashahah) / 4);
+            const isLulus = calcFinal >= state.passingScore;
+
+            return `
+                <div class="max-w-6xl mx-auto space-y-5 fade-in">
+                    <!-- Recording Selector -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Pilih Rekaman:</span>
+                            <select onchange="openPenilaian(this.value)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                ${state.recordings.map(r => `
+                                    <option value="${r.id}" ${r.id === rec.id ? 'selected' : ''}>
+                                        ${r.userName} (${r.status === 'sudah_dinilai' ? '✓ ' + r.finalScore : '• Belum Dinilai'})
+                                    </option>
+                                `).join('')}
+                            </select>
+                        </div>
+                        <button onclick="navigateTo('hasil_rekaman')" class="text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Daftar
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Left: Video Player -->
+                        <div class="lg:col-span-6 space-y-4">
+                            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                                <div class="bg-slate-900 aspect-video flex items-center justify-center relative">
+                                    ${blobUrl ? `
+                                        <video src="${blobUrl}" controls playsinline class="w-full h-full object-contain"></video>
+                                    ` : `
+                                        <div class="text-center p-6 text-white">
+                                            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-emerald-600/30 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                                                <i data-lucide="volume-2" class="w-8 h-8"></i>
+                                            </div>
+                                            <p class="font-semibold text-base">Video Demo Simulasi</p>
+                                            <p class="text-xs text-slate-300 mt-1 max-w-xs mx-auto">Rekaman asli <strong>${rec.userName}</strong> (${rec.duration}). Untuk memutar video asli, unggah/rekam video baru melalui menu Rekam Bacaan.</p>
+                                        </div>
+                                    `}
+                                </div>
+                                <div class="p-5">
+                                    <div class="flex items-start justify-between">
+                                        <div>
+                                            <h3 class="text-lg font-bold text-slate-800">${rec.userName}</h3>
+                                            <p class="text-sm text-slate-500">${rec.kelas} • Dikirim ${rec.date}</p>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold ${rec.status === 'sudah_dinilai' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                                            ${rec.status === 'sudah_dinilai' ? 'Sudah Dinilai' : 'Menunggu Penilaian'}
+                                        </span>
+                                    </div>
+                                    ${rec.status === 'sudah_dinilai' ? `
+                                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                                            Dinilai oleh <strong>${rec.assessorName}</strong> pada ${rec.assessedAt}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Rubric Form -->
+                        <div class="lg:col-span-6">
+                            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                                <h3 class="font-bold text-lg text-slate-800 mb-1">Rubrik Penilaian Bacaan</h3>
+                                <p class="text-xs text-slate-500 mb-5">Geser slider atau masukkan angka 0 - 100 untuk setiap aspek penilaian.</p>
+
+                                <form id="penilaianForm" onsubmit="saveAssessment(event, '${rec.id}')" class="space-y-5">
+                                    <!-- Tajwid -->
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1.5">
+                                            <label class="text-sm font-semibold text-slate-700">1. Tajwid (Hukum Bacaan & Mad)</label>
+                                            <span id="valTajwid" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">${tajwid}</span>
+                                        </div>
+                                        <input id="inputTajwid" type="range" min="0" max="100" value="${tajwid}" class="w-full accent-emerald-600 cursor-pointer">
+                                    </div>
+
+                                    <!-- Makhraj -->
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1.5">
+                                            <label class="text-sm font-semibold text-slate-700">2. Makharijul Huruf (Kejelasan Huruf)</label>
+                                            <span id="valMakhraj" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">${makhraj}</span>
+                                        </div>
+                                        <input id="inputMakhraj" type="range" min="0" max="100" value="${makhraj}" class="w-full accent-emerald-600 cursor-pointer">
+                                    </div>
+
+                                    <!-- Kelancaran -->
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1.5">
+                                            <label class="text-sm font-semibold text-slate-700">3. Kelancaran (Hafalan & Tempo)</label>
+                                            <span id="valKelancaran" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">${kelancaran}</span>
+                                        </div>
+                                        <input id="inputKelancaran" type="range" min="0" max="100" value="${kelancaran}" class="w-full accent-emerald-600 cursor-pointer">
+                                    </div>
+
+                                    <!-- Fashahah / Irama -->
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1.5">
+                                            <label class="text-sm font-semibold text-slate-700">4. Fashahah / Irama (Tartil & Waqaf)</label>
+                                            <span id="valFashahah" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">${fashahah}</span>
+                                        </div>
+                                        <input id="inputFashahah" type="range" min="0" max="100" value="${fashahah}" class="w-full accent-emerald-600 cursor-pointer">
+                                    </div>
+
+                                    <!-- Auto Final Score Box -->
+                                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between">
+                                        <div>
+                                            <div class="text-xs font-semibold text-emerald-800 uppercase tracking-wider">Skor Akhir (Otomatis) • KKM: ${state.passingScore}</div>
+                                            <div id="finalPredikat" class="text-sm font-medium text-emerald-700 mt-0.5">${getPredikat(calcFinal).label}</div>
+                                            <div id="finalStatusBadge" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${isLulus ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                                                ${isLulus ? 'LULUS SERTIFIKASI' : 'PERLU PERBAIKAN'}
+                                            </div>
+                                        </div>
+                                        <div id="finalScoreDisplay" class="text-4xl font-extrabold text-emerald-800">${calcFinal}</div>
+                                    </div>
+
+                                    <!-- Catatan -->
+                                    <div>
+                                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Catatan & Saran Perbaikan Ustadz/Ustadzah</label>
+                                        <textarea id="inputNotes" rows="4" required placeholder="Tuliskan evaluasi detail (misal: ayat mana yang sudah baik dan mana yang perlu diperbaiki)..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">${rec.notes}</textarea>
+                                    </div>
+
+                                    <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+                                        <i data-lucide="save" class="w-4 h-4"></i> Simpan Penilaian & Catatan
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachPenilaianListeners() {
+            const t = document.getElementById('inputTajwid');
+            const m = document.getElementById('inputMakhraj');
+            const k = document.getElementById('inputKelancaran');
+            const f = document.getElementById('inputFashahah');
+            if (!t || !m || !k || !f) return;
+
+            const recalc = () => {
+                const tv = parseInt(t.value, 10);
+                const mv = parseInt(m.value, 10);
+                const kv = parseInt(k.value, 10);
+                const fv = parseInt(f.value, 10);
+                const avg = Math.round((tv + mv + kv + fv) / 4);
+                const isLulus = avg >= state.passingScore;
+                document.getElementById('valTajwid').textContent = tv;
+                document.getElementById('valMakhraj').textContent = mv;
+                document.getElementById('valKelancaran').textContent = kv;
+                document.getElementById('valFashahah').textContent = fv;
+                document.getElementById('finalScoreDisplay').textContent = avg;
+                document.getElementById('finalPredikat').textContent = getPredikat(avg).label;
+                const badge = document.getElementById('finalStatusBadge');
+                if (badge) {
+                    badge.textContent = isLulus ? 'LULUS SERTIFIKASI' : 'PERLU PERBAIKAN';
+                    badge.className = `inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${isLulus ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}`;
+                }
+            };
+            t.addEventListener('input', recalc);
+            m.addEventListener('input', recalc);
+            k.addEventListener('input', recalc);
+            f.addEventListener('input', recalc);
+        }
+
+        function saveAssessment(event, recId) {
+            event.preventDefault();
+            const rec = state.recordings.find(r => r.id === recId);
+            if (!rec) return;
+
+            const tv = parseInt(document.getElementById('inputTajwid').value, 10);
+            const mv = parseInt(document.getElementById('inputMakhraj').value, 10);
+            const kv = parseInt(document.getElementById('inputKelancaran').value, 10);
+            const fv = parseInt(document.getElementById('inputFashahah').value, 10);
+            const notes = document.getElementById('inputNotes').value.trim();
+
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const dateStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+            rec.scores = { tajwid: tv, makhraj: mv, kelancaran: kv, fashahah: fv };
+            rec.finalScore = Math.round((tv + mv + kv + fv) / 4);
+            rec.notes = notes;
+            rec.status = 'sudah_dinilai';
+            rec.assessorName = getActiveUser().name;
+            rec.assessedAt = dateStr;
+
+            saveData();
+            renderSidebar();
+            renderView();
+            showToast(`Penilaian untuk ${rec.userName} berhasil disimpan!`, 'success');
+        }
+
+        // ------------------------------------------------------------
+        // VIEW 5: LAPORAN INDIVIDU (Santri & Admin)
+        // ------------------------------------------------------------
+        function renderLaporanView() {
+            const activeUser = getActiveUser();
+            const list = state.currentRole === 'santri'
+                ? state.recordings.filter(r => r.userId === activeUser.id)
+                : state.recordings;
+
+            return `
+                <div class="max-w-5xl mx-auto space-y-5 fade-in">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-bold text-slate-800">${state.currentRole === 'santri' ? `Laporan Hasil Asesmen - ${activeUser.name}` : 'Rekap Laporan Seluruh Santri'}</h3>
+                            <p class="text-xs text-slate-500">Total ${list.length} rekaman bacaan Surat Al-Fatihah</p>
+                        </div>
+                        <button onclick="navigateTo('rekam')" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 w-fit">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Setor Rekaman Baru
+                        </button>
+                    </div>
+
+                    ${list.length === 0 ? `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+                            <i data-lucide="file-text" class="w-12 h-12 mx-auto text-slate-300 mb-3"></i>
+                            <h4 class="font-bold text-slate-700">Belum Ada Rekaman</h4>
+                            <p class="text-sm text-slate-500 mt-1 mb-4">Silakan rekam dan kirim bacaan Surat Al-Fatihah Anda terlebih dahulu.</p>
+                            <button onclick="navigateTo('rekam')" class="px-4 py-2.5 bg-emerald-700 text-white text-sm font-semibold rounded-xl">Rekam Sekarang</button>
+                        </div>
+                    ` : `
+                        <div class="space-y-4">
+                            ${list.map(r => {
+                const pred = getPredikat(r.finalScore);
+                const isLulus = r.status === 'sudah_dinilai' && r.finalScore >= state.passingScore;
+                const fashahahScore = (r.scores && r.scores.fashahah) ? r.scores.fashahah : (r.scores ? r.scores.kelancaran : 0);
+                return `
+                                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                                        <div class="px-6 py-4 bg-slate-50/70 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                                            <div>
+                                                <div class="font-bold text-slate-800">${r.userName} <span class="text-xs font-normal text-slate-500">• ${r.kelas}</span></div>
+                                                <div class="text-xs text-slate-500">Dikirim: ${r.date} • Durasi: ${r.duration}</div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                ${r.status === 'sudah_dinilai' ? `
+                                                    <span class="px-3 py-1 rounded-full text-xs font-bold ${isLulus ? 'bg-emerald-600 text-white' : 'bg-rose-100 text-rose-700'}">
+                                                        ${isLulus ? 'LULUS' : 'Perlu Perbaikan'}
+                                                    </span>
+                                                ` : `
+                                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Menunggu Penilaian</span>
+                                                `}
+                                            </div>
+                                        </div>
+
+                                        <div class="p-6">
+                                            ${r.status === 'sudah_dinilai' ? `
+                                                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+                                                    <div class="col-span-2 md:col-span-1 bg-emerald-50 rounded-2xl p-4 text-center border border-emerald-100">
+                                                        <div class="text-xs font-semibold text-emerald-700">Skor Akhir</div>
+                                                        <div class="text-3xl font-extrabold text-emerald-800 mt-1">${r.finalScore}</div>
+                                                        <div class="text-[11px] font-medium text-emerald-600 mt-0.5">${pred.label}</div>
+                                                    </div>
+                                                    <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100">
+                                                        <div class="text-xs font-medium text-slate-500">Tajwid</div>
+                                                        <div class="text-2xl font-bold text-slate-800 mt-1">${r.scores.tajwid}</div>
+                                                    </div>
+                                                    <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100">
+                                                        <div class="text-xs font-medium text-slate-500">Makharijul Huruf</div>
+                                                        <div class="text-2xl font-bold text-slate-800 mt-1">${r.scores.makhraj}</div>
+                                                    </div>
+                                                    <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100">
+                                                        <div class="text-xs font-medium text-slate-500">Kelancaran</div>
+                                                        <div class="text-2xl font-bold text-slate-800 mt-1">${r.scores.kelancaran}</div>
+                                                    </div>
+                                                    <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100">
+                                                        <div class="text-xs font-medium text-slate-500">Fashahah / Irama</div>
+                                                        <div class="text-2xl font-bold text-slate-800 mt-1">${fashahahScore}</div>
+                                                    </div>
+                                                </div>
+                                                <div class="bg-amber-50/70 border border-amber-200/70 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                                    <div>
+                                                        <div class="flex items-center gap-2 text-xs font-bold text-amber-800 mb-1">
+                                                            <i data-lucide="message-square-quote" class="w-4 h-4"></i> Catatan Evaluasi (${r.assessorName})
+                                                        </div>
+                                                        <p class="text-sm text-slate-700 leading-relaxed">${r.notes}</p>
+                                                    </div>
+                                                    ${isLulus ? `
+                                                        <button onclick="openCertificateModal('${r.id}')" class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-colors">
+                                                            <i data-lucide="award" class="w-4 h-4"></i> Lihat Sertifikat Tahsin
+                                                        </button>
+                                                    ` : ''}
+                                                </div>
+                                            ` : `
+                                                <div class="flex items-center gap-3 text-slate-500 text-sm">
+                                                    <i data-lucide="hourglass" class="w-5 h-5 text-amber-500 shrink-0"></i>
+                                                    <span>Rekaman bacaan Anda telah diterima dan sedang menunggu giliran evaluasi dari Ustadz / Ustadzah.</span>
+                                                </div>
+                                            `}
+                                        </div>
+                                    </div>
+                                `;
+            }).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function openCertificateModal(recId) {
+            const rec = state.recordings.find(r => r.id === recId);
+            if (!rec) return;
+            const pred = getPredikat(rec.finalScore);
+            document.getElementById('modalTitle').textContent = 'Sertifikat Tahsin - ASSET AL FATIHAH';
+            document.getElementById('modalBody').innerHTML = `
+                <div class="border-4 border-double border-amber-400 bg-gradient-to-br from-emerald-50 via-white to-amber-50/40 rounded-2xl p-6 text-center space-y-3">
+                    <div class="text-[11px] font-bold tracking-widest text-emerald-700 uppercase">Sertifikat Kelulusan Tahsin</div>
+                    <h4 class="text-2xl font-extrabold text-emerald-900 tracking-tight">ASSET AL FATIHAH</h4>
+                    <p class="text-[11px] text-amber-700 font-semibold -mt-2">Asesmen dan Sertifikasi Tahsin Surat Al Fatihah</p>
+                    <div class="py-2">
+                        <p class="text-xs text-slate-500">Diberikan kepada:</p>
+                        <div class="text-xl font-bold text-slate-900 mt-0.5">${rec.userName}</div>
+                        <div class="text-xs text-slate-600">${rec.kelas}</div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Telah dinyatakan <strong class="text-emerald-700">LULUS</strong> dalam asesmen bacaan Al-Qur'an <strong>Surat Al-Fatihah</strong> dengan skor akhir <strong>${rec.finalScore}/100</strong> (${pred.label}).
+                    </p>
+                    <div class="pt-4 mt-2 border-t border-emerald-200/70 flex items-center justify-between text-[11px] text-slate-500">
+                        <div class="text-left">
+                            <div>Penilai:</div>
+                            <div class="font-bold text-slate-800">${rec.assessorName}</div>
+                        </div>
+                        <div class="text-right">
+                            <div>Tanggal Terbit:</div>
+                            <div class="font-bold text-slate-800">${rec.assessedAt.split(' ')[0]}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 mt-4">
+                    <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold flex items-center gap-1.5">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Cetak
+                    </button>
+                    <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">Tutup</button>
+                </div>
+            `;
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        // ------------------------------------------------------------
+        // VIEW 6: MANAJEMEN PENGGUNA & KELAS (Admin Only)
+        // ------------------------------------------------------------
+        function renderManajemenView() {
+            return `
+                <div class="max-w-5xl mx-auto space-y-5 fade-in">
+                    <!-- Pengaturan Standar Nilai Lulus (KKM) -->
+                    <div class="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-bold text-emerald-900">Pengaturan Standar Nilai Lulus (KKM)</h3>
+                            <p class="text-xs text-slate-500">Santri dengan skor akhir &ge; standar ini akan otomatis berstatus <strong>LULUS</strong> dan berhak atas Sertifikat Tahsin.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="inputPassingScore" type="number" min="0" max="100" value="${state.passingScore}" class="w-20 rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-center text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <button onclick="savePassingScore()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl transition-colors">
+                                Simpan KKM
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-bold text-slate-800">Daftar Pengguna & Kelas</h3>
+                            <p class="text-xs text-slate-500">Total ${state.users.length} pengguna terdaftar dalam sistem</p>
+                        </div>
+                        <button onclick="openAddUserModal()" class="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-xl flex items-center gap-2 w-fit shadow-sm">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Pengguna Baru
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
+                                    <tr>
+                                        <th class="px-6 py-3.5 font-semibold">Nama Lengkap</th>
+                                        <th class="px-6 py-3.5 font-semibold">NIS / NIP</th>
+                                        <th class="px-6 py-3.5 font-semibold">Peran</th>
+                                        <th class="px-6 py-3.5 font-semibold">Kelas / Jabatan</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${state.users.map(u => `
+                                        <tr class="hover:bg-slate-50/70">
+                                            <td class="px-6 py-3.5 font-semibold text-slate-800">${u.name}</td>
+                                            <td class="px-6 py-3.5 text-slate-500 font-mono text-xs">${u.nis}</td>
+                                            <td class="px-6 py-3.5">
+                                                ${u.role === 'santri' ? '<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Santri / Murid</span>' : ''}
+                                                ${u.role === 'penilai' ? '<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Ustadz / Penilai</span>' : ''}
+                                                ${u.role === 'admin' ? '<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-teal-100 text-teal-700">Admin</span>' : ''}
+                                            </td>
+                                            <td class="px-6 py-3.5 text-slate-500">${u.kelas}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function savePassingScore() {
+            const input = document.getElementById('inputPassingScore');
+            const val = parseInt(input.value, 10);
+            if (isNaN(val) || val < 0 || val > 100) {
+                showToast('Masukkan nilai lulus antara 0 sampai 100.', 'error');
+                return;
+            }
+            state.passingScore = val;
+            saveData();
+            showToast(`Standar nilai lulus diperbarui menjadi ${val}.`, 'success');
+        }
+
+        function openAddUserModal() {
+            document.getElementById('modalTitle').textContent = 'Tambah Pengguna Baru';
+            document.getElementById('modalBody').innerHTML = `
+                <form onsubmit="submitNewUser(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+                        <input id="newUserName" type="text" required placeholder="Contoh: Yusuf Ibrahim" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Peran</label>
+                        <select id="newUserRole" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="santri">Santri / Murid</option>
+                            <option value="penilai">Ustadz / Ustadzah (Penilai)</option>
+                            <option value="admin">Admin / Pimpinan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas / Keterangan</label>
+                        <input id="newUserKelas" type="text" required placeholder="Contoh: Kelas 9A - Putra" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">Batal</button>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">Simpan Pengguna</button>
+                    </div>
+                </form>
+            `;
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function submitNewUser(e) {
+            e.preventDefault();
+            const name = document.getElementById('newUserName').value.trim();
+            const role = document.getElementById('newUserRole').value;
+            const kelas = document.getElementById('newUserKelas').value.trim();
+            const prefix = role === 'santri' ? '2026' : (role === 'penilai' ? 'G-' : 'ADM-');
+            const nis = prefix + String(Math.floor(10 + Math.random() * 89));
+
+            state.users.push({ id: 'u-' + Date.now(), name, role, kelas, nis });
+            saveData();
+            populateSantriSelect();
+            closeModal();
+            renderView();
+            showToast(`Pengguna "${name}" berhasil ditambahkan.`, 'success');
+        }
+
+        function showConfirmModal(title, message, onConfirm) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = `
+                <p class="text-sm text-slate-600 mb-5">${message}</p>
+                <div class="flex justify-end gap-2">
+                    <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">Batal</button>
+                    <button id="btnConfirmAction" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Ya, Lanjutkan</button>
+                </div>
+            `;
+            document.getElementById('btnConfirmAction').onclick = () => {
+                closeModal();
+                onConfirm();
+            };
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ============================================================
+        // TOAST NOTIFICATION
+        // ============================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-800 text-white border-emerald-600',
+                error: 'bg-rose-700 text-white border-rose-500',
+                info: 'bg-slate-800 text-white border-slate-600'
+            };
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-sm font-medium fade-in flex items-center gap-2 ${colors[type] || colors.info}`;
+            el.innerHTML = `<span>${message}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.3s';
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+
+        // Init
+        window.onload = () => {
+            loadData();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+.DS_Store
+config.php
+storage/database.sqlite*
+storage/videos/*
+!storage/videos/.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/credentials/*
+!storage/credentials/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
